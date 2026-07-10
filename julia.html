@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Julia Study Book — Code Shelf</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-book="julia" style="--accent:#7a3ba0; --accent-soft:#f0e5f5;">
+<div class="topbar">
+  <a href="index.html" class="brand"><span class="dot"></span>Code Shelf</a>
+  <nav><a href="index.html" class="">Shelf</a><a href="sql.html" class="">SQL</a><a href="html.html" class="">HTML</a><a href="python.html" class="">Python</a><a href="java.html" class="">Java</a><a href="c.html" class="">C</a><a href="cpp.html" class="">C++</a><a href="r.html" class="">R</a><a href="julia.html" class="active">Julia</a></nav>
+</div>
+<div class="layout">
+  <nav class="toc">
+    <h2>Contents</h2>
+    <ul>
+<li class="toc-h2"><a href="#how-to-use-this-book">How to Use This Book</a></li>
+<li class="toc-h1"><a href="#part-i-foundations">PART I — FOUNDATIONS</a></li>
+<li class="toc-h2"><a href="#chapter-1-your-first-julia-program">Chapter 1: Your First Julia Program</a></li>
+<li class="toc-h2"><a href="#chapter-2-variables-and-types">Chapter 2: Variables and Types</a></li>
+<li class="toc-h2"><a href="#chapter-3-control-flow">Chapter 3: Control Flow</a></li>
+<li class="toc-h1"><a href="#part-ii-core-building-blocks">PART II — CORE BUILDING BLOCKS</a></li>
+<li class="toc-h2"><a href="#chapter-4-functions">Chapter 4: Functions</a></li>
+<li class="toc-h2"><a href="#chapter-5-arrays">Chapter 5: Arrays</a></li>
+<li class="toc-h2"><a href="#chapter-6-dictionaries-and-sets">Chapter 6: Dictionaries and Sets</a></li>
+<li class="toc-h2"><a href="#chapter-7-strings">Chapter 7: Strings</a></li>
+<li class="toc-h1"><a href="#part-iii-julias-type-system">PART III — JULIA'S TYPE SYSTEM</a></li>
+<li class="toc-h2"><a href="#chapter-8-why-julias-types-are-different">Chapter 8: Why Julia's Types Are Different</a></li>
+<li class="toc-h2"><a href="#chapter-9-custom-types-structs">Chapter 9: Custom Types (structs)</a></li>
+<li class="toc-h2"><a href="#chapter-10-abstract-types-and-hierarchies">Chapter 10: Abstract Types and Hierarchies</a></li>
+<li class="toc-h1"><a href="#part-iv-pro-julia">PART IV — PRO JULIA</a></li>
+<li class="toc-h2"><a href="#chapter-11-performance-fundamentals">Chapter 11: Performance Fundamentals</a></li>
+<li class="toc-h2"><a href="#chapter-12-packages-and-environments">Chapter 12: Packages and Environments</a></li>
+<li class="toc-h2"><a href="#chapter-13-working-with-data-dataframesjl">Chapter 13: Working with Data (DataFrames.jl)</a></li>
+<li class="toc-h2"><a href="#chapter-14-parallelism-and-multithreading">Chapter 14: Parallelism and Multithreading</a></li>
+<li class="toc-h2"><a href="#appendix-suggested-practice-path">Appendix: Suggested Practice Path</a></li>
+    </ul>
+  </nav>
+  <main>
+<h1 id="the-complete-julia-study-book">The Complete Julia Study Book</h1>
+<h3 id="from-beginner-to-pro">From Beginner to Pro</h3>
+<hr />
+<h2 id="how-to-use-this-book">How to Use This Book</h2>
+<p>Julia was designed to solve a specific frustration: languages that are easy to write (like Python) tend to be slow, and languages that are fast (like C) tend to be hard to write. Julia aims to give you both at once. If you already know Python, most of Julia's basic syntax will feel familiar with small differences — this book calls those differences out explicitly as they come up.</p>
+<p>Four parts:
+1. <strong>Part I – Foundations</strong>: syntax, variables, control flow
+2. <strong>Part II – Core Building Blocks</strong>: functions, collections, strings
+3. <strong>Part III – Julia's Type System</strong>: the feature that makes Julia fast and expressive
+4. <strong>Part IV – Pro Julia</strong>: performance, packages, parallelism</p>
+<p>Run examples in the Julia REPL (just type <code>julia</code> in a terminal) or save as <code>.jl</code> files and run with <code>julia myfile.jl</code>.</p>
+<hr />
+<h1 id="part-i-foundations">PART I — FOUNDATIONS</h1>
+<h2 id="chapter-1-your-first-julia-program">Chapter 1: Your First Julia Program</h2>
+<pre><code class="language-julia">println(&quot;Hello, world!&quot;)
+
+name = &quot;Ada&quot;
+println(&quot;Hello, $name!&quot;)   # string interpolation with $
+</code></pre>
+<p>Run it:</p>
+<pre><code class="language-bash">julia hello.jl
+</code></pre>
+<p>Or work interactively — start <code>julia</code> in a terminal to get a REPL (Read-Eval-Print Loop) where you can type expressions and see results immediately, similar to Python's interactive shell.</p>
+<hr />
+<h2 id="chapter-2-variables-and-types">Chapter 2: Variables and Types</h2>
+<p>Julia is dynamically typed like Python — you don't have to declare types — but it's built around a rich type system underneath that you'll gradually learn to use for performance and clarity (Part III covers this in depth).</p>
+<pre><code class="language-julia">age = 25             # Int64
+price = 19.99          # Float64
+name = &quot;Ada&quot;           # String
+is_valid = true         # Bool
+
+typeof(age)     # Int64
+typeof(price)   # Float64
+</code></pre>
+<h3 id="arithmetic">Arithmetic</h3>
+<pre><code class="language-julia">7 ÷ 2      # 3   (integer division — note the special ÷ symbol, or use div(7,2))
+7 % 2      # 1   (modulo)
+2 ^ 10     # 1024 (exponent — ^ not **, unlike Python)
+</code></pre>
+<h3 id="common-beginner-mistake">Common beginner mistake</h3>
+<p>Writing <code>2 ** 10</code> out of Python habit — Julia uses <code>^</code> for exponentiation, not <code>**</code>.</p>
+<hr />
+<h2 id="chapter-3-control-flow">Chapter 3: Control Flow</h2>
+<pre><code class="language-julia">age = 20
+
+if age &lt; 13
+    println(&quot;child&quot;)
+elseif age &lt; 20
+    println(&quot;teen&quot;)
+else
+    println(&quot;adult&quot;)
+end          # Julia blocks close with &quot;end&quot;, not indentation or braces
+
+for i in 1:5
+    println(i)
+end
+
+n = 5
+while n &gt; 0
+    println(n)
+    global n -= 1   # &quot;global&quot; needed at top-level script scope, not inside functions
+end
+</code></pre>
+<p><strong>Important difference from Python</strong>: Julia doesn't use indentation to define blocks — every <code>if</code>, <code>for</code>, <code>while</code>, and <code>function</code> block must be explicitly closed with <code>end</code>. Indent for readability anyway, but the <code>end</code> keyword is what actually matters to Julia.</p>
+<h3 id="ranges">Ranges</h3>
+<pre><code class="language-julia">1:5           # a range object, not a list — represents 1,2,3,4,5 lazily
+collect(1:5)  # [1, 2, 3, 4, 5] — materializes it into an actual array
+1:2:10        # 1,3,5,7,9 — start:step:stop
+</code></pre>
+<h3 id="exercise">Exercise</h3>
+<p>Print all even numbers from 1 to 20.</p>
+<details><summary>Answer</summary>
+
+
+<pre><code class="language-julia">for i in 1:20
+    if i % 2 == 0
+        println(i)
+    end
+end
+</code></pre>
+
+</details>
+
+<hr />
+<h1 id="part-ii-core-building-blocks">PART II — CORE BUILDING BLOCKS</h1>
+<h2 id="chapter-4-functions">Chapter 4: Functions</h2>
+<pre><code class="language-julia">function add(a, b)
+    return a + b
+end
+
+add(2, 3)   # 5
+
+# Compact one-line syntax
+square(x) = x^2
+square(5)   # 25
+
+# Default arguments
+function greet(name, greeting=&quot;Hello&quot;)
+    return &quot;$greeting, $name!&quot;
+end
+
+greet(&quot;Ada&quot;)               # &quot;Hello, Ada!&quot;
+greet(&quot;Ada&quot;, &quot;Hi&quot;)          # &quot;Hi, Ada!&quot;
+</code></pre>
+<h3 id="the-naming-convention">The <code>!</code> naming convention</h3>
+<p>By convention, function names ending in <code>!</code> modify their argument in place, rather than returning a new value:</p>
+<pre><code class="language-julia">sort([3,1,2])    # returns a NEW sorted array, original unchanged
+a = [3,1,2]
+sort!(a)          # sorts &quot;a&quot; IN PLACE, mutating it directly
+</code></pre>
+<p>This is just a naming convention (Julia doesn't enforce it), but idiomatic Julia code follows it strictly — trust the <code>!</code> as a signal that a function has side effects.</p>
+<h3 id="exercise_1">Exercise</h3>
+<p>Write a function <code>is_prime(n)</code> returning <code>true</code>/<code>false</code>.</p>
+<details><summary>Answer</summary>
+
+
+<pre><code class="language-julia">function is_prime(n)
+    if n &lt; 2
+        return false
+    end
+    for i in 2:isqrt(n)
+        if n % i == 0
+            return false
+        end
+    end
+    return true
+end
+</code></pre>
+
+</details>
+
+<hr />
+<h2 id="chapter-5-arrays">Chapter 5: Arrays</h2>
+<pre><code class="language-julia">numbers = [1, 2, 3, 4, 5]
+numbers[1]            # 1 — Julia is 1-indexed, like R, unlike Python/Java/C!
+numbers[end]           # 5 — &quot;end&quot; refers to the last index
+numbers[2:4]            # [2, 3, 4]
+push!(numbers, 6)        # add to the end (note the ! — it mutates)
+length(numbers)           # 6
+
+# Array comprehension — very similar to Python's list comprehension
+squares = [x^2 for x in 1:10]
+evens = [x for x in 1:20 if x % 2 == 0]
+
+# 2D arrays (matrices)
+grid = [1 2 3; 4 5 6]     # semicolons separate rows
+grid[2, 3]                  # 6
+</code></pre>
+<h3 id="common-beginner-mistake_1">Common beginner mistake</h3>
+<p>Indexing from 0 out of habit from Python/Java/C. Julia arrays start at index <strong>1</strong>, same as R and MATLAB.</p>
+<hr />
+<h2 id="chapter-6-dictionaries-and-sets">Chapter 6: Dictionaries and Sets</h2>
+<pre><code class="language-julia">ages = Dict(&quot;Ada&quot; =&gt; 30, &quot;Grace&quot; =&gt; 45)
+ages[&quot;Ada&quot;]                     # 30
+ages[&quot;Bob&quot;] = 28                 # add
+haskey(ages, &quot;Ada&quot;)               # true
+get(ages, &quot;Zoe&quot;, 0)                # 0, safe default
+
+for (name, age) in ages
+    println(&quot;$name is $age&quot;)
+end
+
+# Set — unique values
+visited = Set([&quot;Paris&quot;, &quot;Paris&quot;, &quot;Tokyo&quot;])   # {&quot;Paris&quot;, &quot;Tokyo&quot;}
+</code></pre>
+<hr />
+<h2 id="chapter-7-strings">Chapter 7: Strings</h2>
+<pre><code class="language-julia">s = &quot;Hello, World&quot;
+length(s)                   # 12
+uppercase(s)
+lowercase(s)
+split(s, &quot;, &quot;)                # [&quot;Hello&quot;, &quot;World&quot;]
+join([&quot;a&quot;,&quot;b&quot;,&quot;c&quot;], &quot;-&quot;)       # &quot;a-b-c&quot;
+replace(s, &quot;World&quot; =&gt; &quot;Julia&quot;)
+occursin(&quot;World&quot;, s)            # true — checks if a substring exists
+
+# Interpolation supports expressions
+x = 5
+println(&quot;x squared is $(x^2)&quot;)   # &quot;x squared is 25&quot;
+</code></pre>
+<hr />
+<h1 id="part-iii-julias-type-system">PART III — JULIA'S TYPE SYSTEM</h1>
+<h2 id="chapter-8-why-julias-types-are-different">Chapter 8: Why Julia's Types Are Different</h2>
+<p>This is the chapter that explains what makes Julia, Julia. In Python or Java, a function is one block of code that runs the same way no matter what type you pass it (with runtime type-checking, if any). Julia instead lets you define <strong>multiple versions of the same function name</strong>, one per combination of argument types — and it picks the right one automatically. This is called <strong>multiple dispatch</strong>.</p>
+<pre><code class="language-julia">function describe(x::Int)
+    println(&quot;$x is an integer&quot;)
+end
+
+function describe(x::String)
+    println(&quot;$x is a string&quot;)
+end
+
+function describe(x::Float64)
+    println(&quot;$x is a float&quot;)
+end
+
+describe(5)         # &quot;5 is an integer&quot;
+describe(&quot;hi&quot;)       # &quot;hi is a string&quot;
+describe(3.14)        # &quot;3.14 is a float&quot;
+</code></pre>
+<p>The <code>::Int</code> annotation restricts which types a method applies to — Julia figures out at call time which version matches the actual argument types, and calls exactly that one. This isn't just function overloading (which exists in Java/C++ too) — Julia extends this idea deeply through the whole language, including operators (<code>+</code>, <code>*</code>, comparisons) and user-defined types.</p>
+<h2 id="chapter-9-custom-types-structs">Chapter 9: Custom Types (structs)</h2>
+<pre><code class="language-julia">struct Point
+    x::Float64
+    y::Float64
+end
+
+p = Point(3.0, 4.0)
+p.x   # 3.0
+p.y   # 4.0
+
+# Define behavior for your own type using multiple dispatch
+function distance(a::Point, b::Point)
+    return sqrt((a.x - b.x)^2 + (a.y - b.y)^2)
+end
+
+distance(Point(0,0), Point(3,4))   # 5.0
+</code></pre>
+<p>Structs are <strong>immutable by default</strong> — <code>p.x = 10</code> would error. Use <code>mutable struct</code> if you need fields to change after creation:</p>
+<pre><code class="language-julia">mutable struct Counter
+    count::Int
+end
+
+c = Counter(0)
+c.count += 1   # legal, because Counter is mutable
+</code></pre>
+<h2 id="chapter-10-abstract-types-and-hierarchies">Chapter 10: Abstract Types and Hierarchies</h2>
+<pre><code class="language-julia">abstract type Animal end
+
+struct Dog &lt;: Animal
+    name::String
+end
+
+struct Cat &lt;: Animal
+    name::String
+end
+
+speak(a::Dog) = println(&quot;$(a.name) says woof&quot;)
+speak(a::Cat) = println(&quot;$(a.name) says meow&quot;)
+
+function greet_all(animals::Vector{&lt;:Animal})
+    for a in animals
+        speak(a)
+    end
+end
+
+greet_all([Dog(&quot;Rex&quot;), Cat(&quot;Whiskers&quot;)])
+</code></pre>
+<p><code>&lt;:</code> means "is a subtype of." This achieves the same practical goal as class inheritance in Java/C++/Python (writing code that works across related types), but through dispatch on abstract types rather than method overriding inside a class body.</p>
+<hr />
+<h1 id="part-iv-pro-julia">PART IV — PRO JULIA</h1>
+<h2 id="chapter-11-performance-fundamentals">Chapter 11: Performance Fundamentals</h2>
+<p>Julia's headline feature is running at near-C speed while looking like a scripting language — but getting there requires a few habits:</p>
+<pre><code class="language-julia"># Type-stable functions are fast — the compiler can infer one concrete
+# return type for all inputs. Avoid functions that could return different
+# types depending on runtime values.
+
+# BAD — potentially returns Int or Float64 depending on the branch
+function bad(x)
+    if x &gt; 0
+        return 1
+    else
+        return 1.0
+    end
+end
+
+# GOOD — always returns Float64
+function good(x)
+    if x &gt; 0
+        return 1.0
+    else
+        return 1.0
+    end
+end
+</code></pre>
+<p>Use <code>@time</code> to measure a function's runtime and memory allocation, and <code>@code_warntype</code> to inspect whether Julia successfully inferred concrete types (a key diagnostic for finding accidental slowdowns):</p>
+<pre><code class="language-julia">@time good(5)
+@code_warntype bad(5)   # highlights type instability in red/yellow in the REPL
+</code></pre>
+<h2 id="chapter-12-packages-and-environments">Chapter 12: Packages and Environments</h2>
+<pre><code class="language-julia">using Pkg
+Pkg.add(&quot;DataFrames&quot;)
+Pkg.add(&quot;Plots&quot;)
+
+using DataFrames, Plots
+</code></pre>
+<p>Julia's package manager creates per-project environments (a <code>Project.toml</code> + <code>Manifest.toml</code>) so different projects can use different package versions without conflicting — conceptually similar to Python's virtual environments, but built into the language's tooling from the start.</p>
+<h2 id="chapter-13-working-with-data-dataframesjl">Chapter 13: Working with Data (DataFrames.jl)</h2>
+<pre><code class="language-julia">using DataFrames
+
+df = DataFrame(name = [&quot;Ada&quot;,&quot;Grace&quot;,&quot;Alan&quot;], age = [30,45,28])
+
+df.age                       # column access
+df[df.age .&gt; 29, :]            # filter — note the &quot;.&quot; for element-wise comparison
+combine(groupby(df, :name), :age =&gt; mean)
+</code></pre>
+<p>The <code>.</code> before an operator (<code>.&gt;</code>, <code>.+</code>, <code>.==</code>) applies it <strong>element-wise</strong> across a collection — this "broadcasting" syntax shows up constantly in idiomatic Julia code, similar in spirit to R and NumPy's vectorized operations.</p>
+<h2 id="chapter-14-parallelism-and-multithreading">Chapter 14: Parallelism and Multithreading</h2>
+<pre><code class="language-julia"># Start Julia with multiple threads: julia -t 4
+using Base.Threads
+
+results = zeros(10)
+@threads for i in 1:10
+    results[i] = i^2
+end
+</code></pre>
+<p>Julia was built with parallel and distributed computing as a first-class concern (unlike Python's GIL-constrained threading) — <code>@threads</code>, <code>@distributed</code>, and the <code>Distributed</code> standard library all support scaling numerical code across cores or machines with relatively little code change.</p>
+<hr />
+<h2 id="appendix-suggested-practice-path">Appendix: Suggested Practice Path</h2>
+<ol>
+<li>Solidify Part I/II with small scripts, paying close attention to 1-based indexing and <code>end</code>-terminated blocks.</li>
+<li>Rebuild the <code>Animal</code>/<code>Dog</code>/<code>Cat</code> example from Chapter 10 with a third animal type to get comfortable with dispatch.</li>
+<li>Write a small numerical program (matrix operations, a simple simulation) and use <code>@time</code> to see Julia's speed for yourself.</li>
+<li>Load a CSV with DataFrames.jl and practice filtering/grouping, comparing the experience to pandas (Python) or dplyr (R) if you know either.</li>
+<li>If you write performance-critical code, learn to read <code>@code_warntype</code> output — it's the single highest-leverage debugging tool for Julia performance issues.</li>
+</ol>
+<p><em>End of book.</em></p>
+<div class="book-footer-nav"><a href="r.html">&larr; R book</a><a href="index.html">Back to shelf &rarr;</a></div>
+  </main>
+</div>
+</body>
+</html>

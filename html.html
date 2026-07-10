@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML Study Book — Code Shelf</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-book="html" style="--accent:#c1440e; --accent-soft:#fbe7dd;">
+<div class="topbar">
+  <a href="index.html" class="brand"><span class="dot"></span>Code Shelf</a>
+  <nav><a href="index.html" class="">Shelf</a><a href="sql.html" class="">SQL</a><a href="html.html" class="active">HTML</a><a href="python.html" class="">Python</a><a href="java.html" class="">Java</a><a href="c.html" class="">C</a><a href="cpp.html" class="">C++</a><a href="r.html" class="">R</a><a href="julia.html" class="">Julia</a></nav>
+</div>
+<div class="layout">
+  <nav class="toc">
+    <h2>Contents</h2>
+    <ul>
+<li class="toc-h2"><a href="#how-to-use-this-book">How to Use This Book</a></li>
+<li class="toc-h1"><a href="#part-i-foundations">PART I — FOUNDATIONS</a></li>
+<li class="toc-h2"><a href="#chapter-1-your-first-html-page">Chapter 1: Your First HTML Page</a></li>
+<li class="toc-h2"><a href="#chapter-2-text-elements">Chapter 2: Text Elements</a></li>
+<li class="toc-h2"><a href="#chapter-3-comments-and-whitespace">Chapter 3: Comments and Whitespace</a></li>
+<li class="toc-h1"><a href="#part-ii-core-building-blocks">PART II — CORE BUILDING BLOCKS</a></li>
+<li class="toc-h2"><a href="#chapter-4-links-and-images">Chapter 4: Links and Images</a></li>
+<li class="toc-h2"><a href="#chapter-5-lists">Chapter 5: Lists</a></li>
+<li class="toc-h2"><a href="#chapter-6-tables">Chapter 6: Tables</a></li>
+<li class="toc-h2"><a href="#chapter-7-forms">Chapter 7: Forms</a></li>
+<li class="toc-h1"><a href="#part-iii-structure-semantics">PART III — STRUCTURE &amp; SEMANTICS</a></li>
+<li class="toc-h2"><a href="#chapter-8-divs-spans-and-layout-thinking">Chapter 8: Divs, Spans, and Layout Thinking</a></li>
+<li class="toc-h2"><a href="#chapter-9-semantic-html">Chapter 9: Semantic HTML</a></li>
+<li class="toc-h2"><a href="#chapter-10-the-head-and-metadata">Chapter 10: The &lt;head&gt; and Metadata</a></li>
+<li class="toc-h2"><a href="#chapter-11-accessibility-basics">Chapter 11: Accessibility Basics</a></li>
+<li class="toc-h1"><a href="#part-iv-pro-html">PART IV — PRO HTML</a></li>
+<li class="toc-h2"><a href="#chapter-12-multimedia">Chapter 12: Multimedia</a></li>
+<li class="toc-h2"><a href="#chapter-13-templates-and-web-components-brief-overview">Chapter 13: Templates and Web Components (brief overview)</a></li>
+<li class="toc-h2"><a href="#chapter-14-performance-and-seo-basics">Chapter 14: Performance and SEO Basics</a></li>
+<li class="toc-h2"><a href="#chapter-15-validating-and-debugging">Chapter 15: Validating and Debugging</a></li>
+<li class="toc-h2"><a href="#appendix-suggested-practice-path">Appendix: Suggested Practice Path</a></li>
+    </ul>
+  </nav>
+  <main>
+<h1 id="the-complete-html-study-book">The Complete HTML Study Book</h1>
+<h3 id="from-beginner-to-pro">From Beginner to Pro</h3>
+<hr />
+<h2 id="how-to-use-this-book">How to Use This Book</h2>
+<p>HTML is the one language in this library you don't "run" — a browser reads it and draws it on screen. That makes it a forgiving place to start: there's no compiler to fight, and mistakes usually just look wrong rather than crashing anything. This book takes you from your very first tag to writing accessible, semantic, production-quality markup.</p>
+<p>Four parts:
+1. <strong>Part I – Foundations</strong>: documents, tags, text
+2. <strong>Part II – Core Building Blocks</strong>: links, images, lists, tables, forms
+3. <strong>Part III – Structure &amp; Semantics</strong>: layout tags, accessibility, metadata
+4. <strong>Part IV – Pro HTML</strong>: forms in depth, multimedia, templates, performance &amp; SEO</p>
+<p>Save any example as <code>page.html</code> and open it directly in a browser to see it render.</p>
+<hr />
+<h1 id="part-i-foundations">PART I — FOUNDATIONS</h1>
+<h2 id="chapter-1-your-first-html-page">Chapter 1: Your First HTML Page</h2>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;My First Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, world!&lt;/h1&gt;
+  &lt;p&gt;This is my first web page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>Save this as <code>index.html</code> and open it in a browser — no installation needed.</p>
+<ul>
+<li><code>&lt;!DOCTYPE html&gt;</code> tells the browser "this is modern HTML."</li>
+<li><code>&lt;html&gt;</code> wraps the whole document; <code>lang="en"</code> tells screen readers and translators what language it's in.</li>
+<li><code>&lt;head&gt;</code> holds information <em>about</em> the page (title, metadata) — nothing in here is visible directly.</li>
+<li><code>&lt;body&gt;</code> holds everything that's actually displayed.</li>
+</ul>
+<h3 id="tags-elements-and-attributes">Tags, elements, and attributes</h3>
+<pre><code class="language-html">&lt;p class=&quot;intro&quot;&gt;Hello&lt;/p&gt;
+</code></pre>
+<ul>
+<li><code>&lt;p&gt;</code> and <code>&lt;/p&gt;</code> are the <strong>opening and closing tags</strong>.</li>
+<li><code>&lt;p&gt;Hello&lt;/p&gt;</code> together is an <strong>element</strong>.</li>
+<li><code>class="intro"</code> is an <strong>attribute</strong> — extra information attached to a tag, usually inside the opening tag.</li>
+</ul>
+<p>Some elements are <strong>self-closing</strong> — they don't wrap content, so there's no closing tag:</p>
+<pre><code class="language-html">&lt;img src=&quot;photo.jpg&quot; alt=&quot;A photo&quot;&gt;
+&lt;br&gt;
+&lt;input type=&quot;text&quot;&gt;
+</code></pre>
+<h3 id="exercise">Exercise</h3>
+<p>Create a page with a heading with your name and a paragraph describing yourself.</p>
+<hr />
+<h2 id="chapter-2-text-elements">Chapter 2: Text Elements</h2>
+<pre><code class="language-html">&lt;h1&gt;Biggest heading&lt;/h1&gt;
+&lt;h2&gt;Section heading&lt;/h2&gt;
+&lt;h3&gt;Subsection heading&lt;/h3&gt;
+&lt;!-- ... down to h6, the smallest --&gt;
+
+&lt;p&gt;A paragraph of text.&lt;/p&gt;
+
+&lt;strong&gt;Important text (bold, semantically meaningful)&lt;/strong&gt;
+&lt;em&gt;Emphasized text (italic, semantically meaningful)&lt;/em&gt;
+&lt;b&gt;Just bold, no special meaning&lt;/b&gt;
+&lt;i&gt;Just italic, no special meaning&lt;/i&gt;
+
+&lt;br&gt;   &lt;!-- line break --&gt;
+&lt;hr&gt;   &lt;!-- horizontal rule / divider --&gt;
+
+&lt;blockquote&gt;
+  A quoted passage from somewhere else.
+&lt;/blockquote&gt;
+</code></pre>
+<h3 id="common-beginner-mistake">Common beginner mistake</h3>
+<p>Using <code>&lt;h1&gt;</code> through <code>&lt;h6&gt;</code> for visual size rather than document structure (e.g., picking <code>&lt;h3&gt;</code> just because you like how small it looks). Headings should reflect the actual outline of your content — screen readers and search engines rely on that structure. Use CSS to control appearance instead.</p>
+<hr />
+<h2 id="chapter-3-comments-and-whitespace">Chapter 3: Comments and Whitespace</h2>
+<pre><code class="language-html">&lt;!-- This is a comment — the browser ignores it entirely --&gt;
+
+&lt;p&gt;
+  This paragraph has
+  extra line breaks and     spaces in the source,
+  but the browser collapses them into single spaces.
+&lt;/p&gt;
+</code></pre>
+<p>HTML collapses multiple whitespace characters into one when rendering — this is why indentation in your source code is purely for <em>your</em> readability, not the page's appearance.</p>
+<hr />
+<h1 id="part-ii-core-building-blocks">PART II — CORE BUILDING BLOCKS</h1>
+<h2 id="chapter-4-links-and-images">Chapter 4: Links and Images</h2>
+<pre><code class="language-html">&lt;a href=&quot;https://example.com&quot;&gt;Visit Example&lt;/a&gt;
+&lt;a href=&quot;about.html&quot;&gt;About page (relative link, same site)&lt;/a&gt;
+&lt;a href=&quot;#section2&quot;&gt;Jump to a section on this page&lt;/a&gt;
+&lt;a href=&quot;mailto:someone@example.com&quot;&gt;Email me&lt;/a&gt;
+
+&lt;img src=&quot;cat.jpg&quot; alt=&quot;A sleeping orange cat&quot; width=&quot;400&quot;&gt;
+</code></pre>
+<p><code>alt</code> text is not optional in real projects — it's what screen readers announce for users who can't see the image, and what shows if the image fails to load. Describe what the image <em>conveys</em>, not just what it literally shows.</p>
+<h3 id="opening-links-in-a-new-tab">Opening links in a new tab</h3>
+<pre><code class="language-html">&lt;a href=&quot;https://example.com&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Opens in new tab&lt;/a&gt;
+</code></pre>
+<p><code>rel="noopener noreferrer"</code> is a security best practice whenever you use <code>target="_blank"</code> — it prevents the new page from gaining unwanted access back to your original page.</p>
+<hr />
+<h2 id="chapter-5-lists">Chapter 5: Lists</h2>
+<pre><code class="language-html">&lt;!-- Unordered (bullet) list --&gt;
+&lt;ul&gt;
+  &lt;li&gt;Milk&lt;/li&gt;
+  &lt;li&gt;Eggs&lt;/li&gt;
+  &lt;li&gt;Bread&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- Ordered (numbered) list --&gt;
+&lt;ol&gt;
+  &lt;li&gt;Preheat oven&lt;/li&gt;
+  &lt;li&gt;Mix ingredients&lt;/li&gt;
+  &lt;li&gt;Bake for 20 minutes&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;!-- Nested lists --&gt;
+&lt;ul&gt;
+  &lt;li&gt;Fruits
+    &lt;ul&gt;
+      &lt;li&gt;Apple&lt;/li&gt;
+      &lt;li&gt;Banana&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- Description list: term + definition pairs --&gt;
+&lt;dl&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;The markup language for structuring web pages&lt;/dd&gt;
+&lt;/dl&gt;
+</code></pre>
+<hr />
+<h2 id="chapter-6-tables">Chapter 6: Tables</h2>
+<pre><code class="language-html">&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Name&lt;/th&gt;
+      &lt;th&gt;Age&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Ada&lt;/td&gt;
+      &lt;td&gt;30&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Grace&lt;/td&gt;
+      &lt;td&gt;45&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+</code></pre>
+<ul>
+<li><code>&lt;thead&gt;</code>/<code>&lt;tbody&gt;</code> group the header row and body rows — not required, but good practice.</li>
+<li><code>&lt;tr&gt;</code> = table row, <code>&lt;th&gt;</code> = header cell, <code>&lt;td&gt;</code> = data cell.</li>
+</ul>
+<h3 id="common-beginner-mistake_1">Common beginner mistake</h3>
+<p>Using tables for page <em>layout</em> (positioning a logo, nav, and sidebar with a giant <code>&lt;table&gt;</code>) is an old technique from the 1990s. Tables should only hold genuinely tabular data; use CSS for layout instead (see Chapter 8).</p>
+<hr />
+<h2 id="chapter-7-forms">Chapter 7: Forms</h2>
+<pre><code class="language-html">&lt;form action=&quot;/submit&quot; method=&quot;POST&quot;&gt;
+  &lt;label for=&quot;name&quot;&gt;Name:&lt;/label&gt;
+  &lt;input type=&quot;text&quot; id=&quot;name&quot; name=&quot;name&quot; required&gt;
+
+  &lt;label for=&quot;email&quot;&gt;Email:&lt;/label&gt;
+  &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; required&gt;
+
+  &lt;label for=&quot;age&quot;&gt;Age:&lt;/label&gt;
+  &lt;input type=&quot;number&quot; id=&quot;age&quot; name=&quot;age&quot; min=&quot;0&quot; max=&quot;120&quot;&gt;
+
+  &lt;label for=&quot;topic&quot;&gt;Favorite topic:&lt;/label&gt;
+  &lt;select id=&quot;topic&quot; name=&quot;topic&quot;&gt;
+    &lt;option value=&quot;html&quot;&gt;HTML&lt;/option&gt;
+    &lt;option value=&quot;css&quot;&gt;CSS&lt;/option&gt;
+    &lt;option value=&quot;js&quot;&gt;JavaScript&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;label&gt;
+    &lt;input type=&quot;checkbox&quot; name=&quot;subscribe&quot;&gt; Subscribe to newsletter
+  &lt;/label&gt;
+
+  &lt;label&gt;
+    &lt;input type=&quot;radio&quot; name=&quot;plan&quot; value=&quot;free&quot;&gt; Free plan
+  &lt;/label&gt;
+  &lt;label&gt;
+    &lt;input type=&quot;radio&quot; name=&quot;plan&quot; value=&quot;paid&quot;&gt; Paid plan
+  &lt;/label&gt;
+
+  &lt;textarea name=&quot;message&quot; rows=&quot;4&quot; placeholder=&quot;Your message&quot;&gt;&lt;/textarea&gt;
+
+  &lt;button type=&quot;submit&quot;&gt;Send&lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+<p><code>&lt;label for="name"&gt;</code> linked to <code>&lt;input id="name"&gt;</code> matters more than it looks — clicking the label focuses the input, and screen readers announce the label when the field is focused. Always pair labels and inputs by matching <code>for</code>/<code>id</code>.</p>
+<h3 id="exercise_1">Exercise</h3>
+<p>Build a simple sign-up form with name, email, a password field, and a submit button.</p>
+<hr />
+<h1 id="part-iii-structure-semantics">PART III — STRUCTURE &amp; SEMANTICS</h1>
+<h2 id="chapter-8-divs-spans-and-layout-thinking">Chapter 8: Divs, Spans, and Layout Thinking</h2>
+<pre><code class="language-html">&lt;div&gt;A block-level generic container (starts on a new line)&lt;/div&gt;
+&lt;span&gt;An inline generic container (flows within text)&lt;/span&gt;
+</code></pre>
+<p><code>&lt;div&gt;</code> and <code>&lt;span&gt;</code> carry no meaning by themselves — they're hooks for CSS and JavaScript. Reach for them only when no more specific semantic tag fits (see next chapter).</p>
+<h2 id="chapter-9-semantic-html">Chapter 9: Semantic HTML</h2>
+<p>Modern HTML gives you tags that describe <em>what</em> content is, not just how to group it — this helps browsers, screen readers, and search engines understand your page.</p>
+<pre><code class="language-html">&lt;header&gt;Site or page header — logo, nav, title&lt;/header&gt;
+&lt;nav&gt;Navigation links&lt;/nav&gt;
+&lt;main&gt;The primary content of the page (one per page)&lt;/main&gt;
+&lt;article&gt;A self-contained piece of content — a blog post, a news story&lt;/article&gt;
+&lt;section&gt;A thematic grouping of content, usually with its own heading&lt;/section&gt;
+&lt;aside&gt;Tangential content — a sidebar, a pull quote&lt;/aside&gt;
+&lt;footer&gt;Site or page footer — copyright, links&lt;/footer&gt;
+</code></pre>
+<p>Example page skeleton:</p>
+<pre><code class="language-html">&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;My Blog&lt;/h1&gt;
+    &lt;nav&gt;&lt;a href=&quot;/&quot;&gt;Home&lt;/a&gt; &lt;a href=&quot;/about&quot;&gt;About&lt;/a&gt;&lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;article&gt;
+      &lt;h2&gt;My First Post&lt;/h2&gt;
+      &lt;p&gt;Content goes here...&lt;/p&gt;
+    &lt;/article&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;&amp;copy; 2026 My Blog&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+</code></pre>
+<p><strong>Why this matters</strong>: <code>&lt;div class="nav"&gt;</code> and <code>&lt;nav&gt;</code> look identical to a sighted user, but a screen reader user navigating by landmark, or a search engine crawling your page, gets real structural information from the semantic version. Prefer semantic tags whenever one fits.</p>
+<h2 id="chapter-10-the-head-and-metadata">Chapter 10: The <code>&lt;head&gt;</code> and Metadata</h2>
+<pre><code class="language-html">&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Page Title (shown in browser tab)&lt;/title&gt;
+  &lt;meta name=&quot;description&quot; content=&quot;A short summary shown in search results&quot;&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;styles.css&quot;&gt;
+  &lt;link rel=&quot;icon&quot; href=&quot;favicon.ico&quot;&gt;
+&lt;/head&gt;
+</code></pre>
+<p><code>&lt;meta name="viewport" ...&gt;</code> is essential for any page you want to look right on mobile — without it, phones render the page as a shrunk-down desktop layout by default.</p>
+<h2 id="chapter-11-accessibility-basics">Chapter 11: Accessibility Basics</h2>
+<pre><code class="language-html">&lt;img src=&quot;chart.png&quot; alt=&quot;Bar chart showing sales rising 20% in Q3&quot;&gt;
+
+&lt;button aria-label=&quot;Close dialog&quot;&gt;&amp;times;&lt;/button&gt;
+
+&lt;input type=&quot;text&quot; aria-describedby=&quot;name-hint&quot;&gt;
+&lt;p id=&quot;name-hint&quot;&gt;Enter your full legal name&lt;/p&gt;
+</code></pre>
+<p>Core habits that cover most of the practical impact:
+1. Always write meaningful <code>alt</code> text on images.
+2. Use real <code>&lt;button&gt;</code>/<code>&lt;a&gt;</code> elements for interactive things, not a <code>&lt;div onclick="..."&gt;</code> — buttons get keyboard focus and screen-reader behavior for free.
+3. Use semantic tags and correct heading order (don't skip from <code>&lt;h1&gt;</code> to <code>&lt;h4&gt;</code>).
+4. Make sure every form input has a linked <code>&lt;label&gt;</code>.
+5. Ensure sufficient color contrast (this one lives in your CSS, but it's an accessibility concern).</p>
+<hr />
+<h1 id="part-iv-pro-html">PART IV — PRO HTML</h1>
+<h2 id="chapter-12-multimedia">Chapter 12: Multimedia</h2>
+<pre><code class="language-html">&lt;audio controls&gt;
+  &lt;source src=&quot;song.mp3&quot; type=&quot;audio/mpeg&quot;&gt;
+  Your browser doesn't support audio.
+&lt;/audio&gt;
+
+&lt;video controls width=&quot;600&quot;&gt;
+  &lt;source src=&quot;movie.mp4&quot; type=&quot;video/mp4&quot;&gt;
+  Your browser doesn't support video.
+&lt;/video&gt;
+
+&lt;!-- Responsive images: different sizes for different screens --&gt;
+&lt;img
+  src=&quot;photo-800.jpg&quot;
+  srcset=&quot;photo-400.jpg 400w, photo-800.jpg 800w, photo-1200.jpg 1200w&quot;
+  sizes=&quot;(max-width: 600px) 400px, 800px&quot;
+  alt=&quot;A mountain landscape&quot;&gt;
+</code></pre>
+<p><code>srcset</code>/<code>sizes</code> let the browser choose the smallest image that still looks sharp for the user's screen — a real performance win on mobile.</p>
+<h2 id="chapter-13-templates-and-web-components-brief-overview">Chapter 13: Templates and Web Components (brief overview)</h2>
+<pre><code class="language-html">&lt;template id=&quot;card-template&quot;&gt;
+  &lt;div class=&quot;card&quot;&gt;
+    &lt;h3 class=&quot;card-title&quot;&gt;&lt;/h3&gt;
+    &lt;p class=&quot;card-body&quot;&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+</code></pre>
+<p>A <code>&lt;template&gt;</code> holds inert markup that isn't rendered until JavaScript clones it — useful for repeatedly stamping out the same structure (a card, a table row) without writing raw string HTML in your JS. This is the foundation modern component frameworks (React, Vue) build more elaborate ideas on top of.</p>
+<h2 id="chapter-14-performance-and-seo-basics">Chapter 14: Performance and SEO Basics</h2>
+<pre><code class="language-html">&lt;!-- Defer non-critical JS so it doesn't block page rendering --&gt;
+&lt;script src=&quot;app.js&quot; defer&gt;&lt;/script&gt;
+
+&lt;!-- Lazy-load images below the fold --&gt;
+&lt;img src=&quot;photo.jpg&quot; alt=&quot;...&quot; loading=&quot;lazy&quot;&gt;
+
+&lt;!-- Preload a critical resource --&gt;
+&lt;link rel=&quot;preload&quot; href=&quot;hero.jpg&quot; as=&quot;image&quot;&gt;
+</code></pre>
+<h3 id="seo-fundamentals-that-are-really-just-good-html">SEO fundamentals that are really just "good HTML"</h3>
+<ul>
+<li>One <code>&lt;h1&gt;</code> per page, describing what the page is about</li>
+<li>A unique, descriptive <code>&lt;title&gt;</code> and <code>&lt;meta name="description"&gt;</code> per page</li>
+<li>Meaningful <code>alt</code> text (search engines index it too)</li>
+<li>Clean, semantic structure — search engines parse it much like screen readers do</li>
+</ul>
+<h2 id="chapter-15-validating-and-debugging">Chapter 15: Validating and Debugging</h2>
+<p>Run your HTML through the <a href="https://validator.w3.org/">W3C Markup Validator</a> periodically — it catches unclosed tags, invalid nesting, and missing required attributes that browsers silently "fix" for you in ways you might not expect.</p>
+<p>Use your browser's DevTools (right-click → Inspect) to see the live DOM, experiment with changes instantly, and check the Accessibility panel for quick wins.</p>
+<hr />
+<h2 id="appendix-suggested-practice-path">Appendix: Suggested Practice Path</h2>
+<ol>
+<li>Build a personal profile page using Part I/II tags only — heading, paragraph, list, image, link.</li>
+<li>Rebuild it using semantic tags from Part III (<code>header</code>, <code>main</code>, <code>section</code>, <code>footer</code>) instead of generic <code>div</code>s.</li>
+<li>Add a real contact form with proper labels and input types.</li>
+<li>Run it through the W3C validator and fix everything it flags.</li>
+<li>Check it with a screen reader (VoiceOver on Mac, Narrator on Windows) to feel what "semantic HTML" actually buys you.</li>
+</ol>
+<p><em>End of book.</em></p>
+<div class="book-footer-nav"><a href="sql.html">&larr; SQL book</a><a href="python.html">Python book &rarr;</a></div>
+  </main>
+</div>
+</body>
+</html>

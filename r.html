@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R Study Book — Code Shelf</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-book="r" style="--accent:#1c5f8a; --accent-soft:#e3eef5;">
+<div class="topbar">
+  <a href="index.html" class="brand"><span class="dot"></span>Code Shelf</a>
+  <nav><a href="index.html" class="">Shelf</a><a href="sql.html" class="">SQL</a><a href="html.html" class="">HTML</a><a href="python.html" class="">Python</a><a href="java.html" class="">Java</a><a href="c.html" class="">C</a><a href="cpp.html" class="">C++</a><a href="r.html" class="active">R</a><a href="julia.html" class="">Julia</a></nav>
+</div>
+<div class="layout">
+  <nav class="toc">
+    <h2>Contents</h2>
+    <ul>
+<li class="toc-h2"><a href="#how-to-use-this-book">How to Use This Book</a></li>
+<li class="toc-h1"><a href="#part-i-foundations">PART I — FOUNDATIONS</a></li>
+<li class="toc-h2"><a href="#chapter-1-your-first-r-session">Chapter 1: Your First R Session</a></li>
+<li class="toc-h2"><a href="#chapter-2-vectors-rs-most-important-data-structure">Chapter 2: Vectors — R's Most Important Data Structure</a></li>
+<li class="toc-h2"><a href="#chapter-3-basic-types-and-control-flow">Chapter 3: Basic Types and Control Flow</a></li>
+<li class="toc-h1"><a href="#part-ii-core-building-blocks">PART II — CORE BUILDING BLOCKS</a></li>
+<li class="toc-h2"><a href="#chapter-4-functions">Chapter 4: Functions</a></li>
+<li class="toc-h2"><a href="#chapter-5-lists-and-named-vectors">Chapter 5: Lists and Named Vectors</a></li>
+<li class="toc-h2"><a href="#chapter-6-data-frames-rs-table-type">Chapter 6: Data Frames — R's Table Type</a></li>
+<li class="toc-h2"><a href="#chapter-7-reading-and-writing-data">Chapter 7: Reading and Writing Data</a></li>
+<li class="toc-h1"><a href="#part-iii-data-wrangling-visualization">PART III — DATA WRANGLING &amp; VISUALIZATION</a></li>
+<li class="toc-h2"><a href="#chapter-8-the-tidyverse-and-dplyr">Chapter 8: The Tidyverse and dplyr</a></li>
+<li class="toc-h2"><a href="#chapter-9-visualization-with-ggplot2">Chapter 9: Visualization with ggplot2</a></li>
+<li class="toc-h2"><a href="#chapter-10-reshaping-data-with-tidyr">Chapter 10: Reshaping Data with tidyr</a></li>
+<li class="toc-h1"><a href="#part-iv-pro-r">PART IV — PRO R</a></li>
+<li class="toc-h2"><a href="#chapter-11-the-apply-family">Chapter 11: The Apply Family</a></li>
+<li class="toc-h2"><a href="#chapter-12-statistical-modeling-basics">Chapter 12: Statistical Modeling Basics</a></li>
+<li class="toc-h2"><a href="#chapter-13-writing-your-own-package-overview">Chapter 13: Writing Your Own Package (overview)</a></li>
+<li class="toc-h2"><a href="#chapter-14-performance-tips">Chapter 14: Performance Tips</a></li>
+<li class="toc-h2"><a href="#appendix-suggested-practice-path">Appendix: Suggested Practice Path</a></li>
+    </ul>
+  </nav>
+  <main>
+<h1 id="the-complete-r-study-book">The Complete R Study Book</h1>
+<h3 id="from-beginner-to-pro">From Beginner to Pro</h3>
+<hr />
+<h2 id="how-to-use-this-book">How to Use This Book</h2>
+<p>R was built by statisticians, for statisticians — its whole design centers on making data analysis fast to type and fast to reason about. If your goal is working with data, running statistics, or making plots, R will feel unusually well-suited to the job once a few unusual conventions click.</p>
+<p>Four parts:
+1. <strong>Part I – Foundations</strong>: syntax, vectors, basic types
+2. <strong>Part II – Core Building Blocks</strong>: data frames, functions, control flow
+3. <strong>Part III – Data Wrangling &amp; Visualization</strong>: the tidyverse, ggplot2
+4. <strong>Part IV – Pro R</strong>: apply family, statistical modeling, writing packages</p>
+<p>Use RStudio (free) as your editor — it's the standard tool for R and makes everything in this book easier to follow, with a console, plot viewer, and data viewer all visible at once.</p>
+<hr />
+<h1 id="part-i-foundations">PART I — FOUNDATIONS</h1>
+<h2 id="chapter-1-your-first-r-session">Chapter 1: Your First R Session</h2>
+<pre><code class="language-r">print(&quot;Hello, world!&quot;)
+&quot;Hello, world!&quot;          # in a script or console, this alone also prints
+
+x &lt;- 10                  # &quot;&lt;-&quot; is the traditional assignment operator
+y = 20                    # &quot;=&quot; also works, but &quot;&lt;-&quot; is the R convention
+x + y                     # 30
+</code></pre>
+<p><strong>Why <code>&lt;-</code>?</strong> It's a historical R convention, and most R style guides still prefer it over <code>=</code> for assignment — it visually separates "assign a value" from "pass a named argument," which use <code>=</code> inside function calls. You'll see both in the wild, but write <code>&lt;-</code> for variable assignment to fit in with idiomatic R code.</p>
+<p>Run a script with <code>Rscript myscript.R</code>, or work interactively in the RStudio console.</p>
+<hr />
+<h2 id="chapter-2-vectors-rs-most-important-data-structure">Chapter 2: Vectors — R's Most Important Data Structure</h2>
+<p>Almost everything in R is built from <strong>vectors</strong> — ordered collections of values of the same type. Even a single number is technically a vector of length 1.</p>
+<pre><code class="language-r">numbers &lt;- c(1, 2, 3, 4, 5)     # c() = &quot;combine&quot;
+names &lt;- c(&quot;Ada&quot;, &quot;Grace&quot;, &quot;Alan&quot;)
+logicals &lt;- c(TRUE, FALSE, TRUE)
+
+numbers[1]           # 1 — R indexing starts at 1, not 0!
+numbers[2:4]          # 2 3 4 — a slice
+length(numbers)        # 5
+
+# Vectorized operations — this is the heart of &quot;thinking in R&quot;
+numbers * 2            # 2 4 6 8 10 — applied to every element, no loop needed
+numbers + c(10,20,30,40,50)  # element-wise addition
+numbers &gt; 3             # TRUE/FALSE for each element
+numbers[numbers &gt; 3]    # 4 5 — filter using a logical vector
+</code></pre>
+<h3 id="common-beginner-mistake">Common beginner mistake</h3>
+<p>Coming from a 0-indexed language (Python, Java, C) and writing <code>numbers[0]</code> — in R this returns an empty vector, not an error, and not the first element. R vectors are <strong>1-indexed</strong>.</p>
+<h3 id="exercise">Exercise</h3>
+<p>Create a vector of numbers 1 to 10, then use vectorized filtering to get only the even ones.</p>
+<details><summary>Answer</summary>
+
+
+<pre><code class="language-r">nums &lt;- 1:10
+evens &lt;- nums[nums %% 2 == 0]
+</code></pre>
+
+</details>
+
+<hr />
+<h2 id="chapter-3-basic-types-and-control-flow">Chapter 3: Basic Types and Control Flow</h2>
+<pre><code class="language-r">class(10)          # &quot;numeric&quot;
+class(&quot;hi&quot;)         # &quot;character&quot;
+class(TRUE)         # &quot;logical&quot;
+class(10L)          # &quot;integer&quot; (the L suffix forces integer type)
+
+# Control flow
+age &lt;- 20
+if (age &lt; 13) {
+  print(&quot;child&quot;)
+} else if (age &lt; 20) {
+  print(&quot;teen&quot;)
+} else {
+  print(&quot;adult&quot;)
+}
+
+for (i in 1:5) {
+  print(i)
+}
+
+n &lt;- 5
+while (n &gt; 0) {
+  print(n)
+  n &lt;- n - 1
+}
+</code></pre>
+<h3 id="missing-values-na">Missing values: <code>NA</code></h3>
+<pre><code class="language-r">x &lt;- c(1, 2, NA, 4)
+sum(x)                 # NA — any operation touching NA usually returns NA
+sum(x, na.rm = TRUE)    # 7 — explicitly tell R to ignore missing values
+is.na(x)                 # FALSE FALSE TRUE FALSE
+</code></pre>
+<p><code>NA</code> shows up constantly in real data analysis — get comfortable with <code>na.rm = TRUE</code> and <code>is.na()</code> early.</p>
+<hr />
+<h1 id="part-ii-core-building-blocks">PART II — CORE BUILDING BLOCKS</h1>
+<h2 id="chapter-4-functions">Chapter 4: Functions</h2>
+<pre><code class="language-r">add &lt;- function(a, b) {
+  return(a + b)
+}
+add(2, 3)   # 5
+
+# The last evaluated expression is returned automatically —
+# explicit return() is optional but often clearer
+add2 &lt;- function(a, b) {
+  a + b
+}
+
+# Default arguments
+greet &lt;- function(name, greeting = &quot;Hello&quot;) {
+  paste(greeting, name)
+}
+greet(&quot;Ada&quot;)              # &quot;Hello Ada&quot;
+greet(&quot;Ada&quot;, greeting = &quot;Hi&quot;)   # &quot;Hi Ada&quot;
+</code></pre>
+<h3 id="exercise_1">Exercise</h3>
+<p>Write a function <code>is_prime(n)</code> that returns <code>TRUE</code>/<code>FALSE</code>.</p>
+<details><summary>Answer</summary>
+
+
+<pre><code class="language-r">is_prime &lt;- function(n) {
+  if (n &lt; 2) return(FALSE)
+  for (i in 2:floor(sqrt(n))) {
+    if (n %% i == 0) return(FALSE)
+  }
+  return(TRUE)
+}
+</code></pre>
+
+</details>
+
+<hr />
+<h2 id="chapter-5-lists-and-named-vectors">Chapter 5: Lists and Named Vectors</h2>
+<p>A <strong>list</strong> can hold mixed types and even other lists — unlike a vector, which must be all one type.</p>
+<pre><code class="language-r">person &lt;- list(name = &quot;Ada&quot;, age = 30, languages = c(&quot;R&quot;, &quot;Python&quot;))
+person$name           # &quot;Ada&quot; — access by name with $
+person[[&quot;age&quot;]]        # 30 — access by name with [[ ]]
+person$languages[1]    # &quot;R&quot;
+
+# Named vector — a lightweight alternative when everything is the same type
+ages &lt;- c(Ada = 30, Grace = 45)
+ages[&quot;Ada&quot;]   # 30
+</code></pre>
+<hr />
+<h2 id="chapter-6-data-frames-rs-table-type">Chapter 6: Data Frames — R's Table Type</h2>
+<p>A data frame is R's spreadsheet-like structure: rows are observations, columns are variables, and this is where most real R work happens.</p>
+<pre><code class="language-r">df &lt;- data.frame(
+  name = c(&quot;Ada&quot;, &quot;Grace&quot;, &quot;Alan&quot;),
+  age = c(30, 45, 28),
+  city = c(&quot;London&quot;, &quot;New York&quot;, &quot;Manchester&quot;)
+)
+
+df$age                  # access a column: 30 45 28
+df[1, ]                  # first row (all columns)
+df[, &quot;name&quot;]              # name column
+df[df$age &gt; 29, ]          # filter rows: age &gt; 29
+nrow(df)                   # 3
+ncol(df)                   # 3
+str(df)                    # structure summary — types of each column
+summary(df)                 # quick stats per column
+</code></pre>
+<h3 id="exercise_2">Exercise</h3>
+<p>Filter the <code>df</code> above to people over 29 living in London or New York.</p>
+<details><summary>Answer</summary>
+
+
+<pre><code class="language-r">df[df$age &gt; 29 &amp; df$city %in% c(&quot;London&quot;, &quot;New York&quot;), ]
+</code></pre>
+
+</details>
+
+<hr />
+<h2 id="chapter-7-reading-and-writing-data">Chapter 7: Reading and Writing Data</h2>
+<pre><code class="language-r">df &lt;- read.csv(&quot;data.csv&quot;)
+write.csv(df, &quot;output.csv&quot;, row.names = FALSE)
+
+# From the readr package (tidyverse, faster and more predictable)
+library(readr)
+df &lt;- read_csv(&quot;data.csv&quot;)
+write_csv(df, &quot;output.csv&quot;)
+</code></pre>
+<hr />
+<h1 id="part-iii-data-wrangling-visualization">PART III — DATA WRANGLING &amp; VISUALIZATION</h1>
+<h2 id="chapter-8-the-tidyverse-and-dplyr">Chapter 8: The Tidyverse and dplyr</h2>
+<p>The <strong>tidyverse</strong> is a family of packages (<code>dplyr</code>, <code>ggplot2</code>, <code>readr</code>, <code>tidyr</code>, and others) that share a consistent design philosophy. <code>dplyr</code> is the workhorse for data manipulation.</p>
+<pre><code class="language-r">library(dplyr)
+
+df &lt;- data.frame(
+  name = c(&quot;Ada&quot;, &quot;Grace&quot;, &quot;Alan&quot;, &quot;Rosalind&quot;),
+  age = c(30, 45, 28, 37),
+  dept = c(&quot;Eng&quot;, &quot;Eng&quot;, &quot;Math&quot;, &quot;Bio&quot;)
+)
+
+# The pipe operator |&gt; (or %&gt;% from magrittr) chains steps left-to-right
+df |&gt;
+  filter(age &gt; 29) |&gt;
+  select(name, age) |&gt;
+  arrange(desc(age))
+
+df |&gt;
+  group_by(dept) |&gt;
+  summarise(avg_age = mean(age), count = n())
+
+df |&gt;
+  mutate(age_in_10_years = age + 10)
+</code></pre>
+<p>The core dplyr verbs are worth memorizing: <code>filter()</code> (rows), <code>select()</code> (columns), <code>mutate()</code> (new columns), <code>arrange()</code> (sort), <code>group_by()</code> + <code>summarise()</code> (aggregate) — most real data wrangling is some combination of these five.</p>
+<h2 id="chapter-9-visualization-with-ggplot2">Chapter 9: Visualization with ggplot2</h2>
+<p><code>ggplot2</code> builds plots by layering — you specify data, then map columns to visual properties ("aesthetics"), then add geometric layers.</p>
+<pre><code class="language-r">library(ggplot2)
+
+ggplot(df, aes(x = dept, y = age)) +
+  geom_col()
+
+ggplot(df, aes(x = age)) +
+  geom_histogram(bins = 5)
+
+ggplot(df, aes(x = age, y = name, color = dept)) +
+  geom_point(size = 3) +
+  labs(title = &quot;Age by Person&quot;, x = &quot;Age&quot;, y = &quot;Name&quot;) +
+  theme_minimal()
+</code></pre>
+<p>The <code>+</code> between layers is the signature ggplot2 pattern — each <code>geom_*()</code> adds a visual layer on top of the same underlying data/aesthetic mapping declared in <code>ggplot(...)</code>.</p>
+<h2 id="chapter-10-reshaping-data-with-tidyr">Chapter 10: Reshaping Data with tidyr</h2>
+<pre><code class="language-r">library(tidyr)
+
+# Wide to long
+wide &lt;- data.frame(name = c(&quot;Ada&quot;,&quot;Grace&quot;), math = c(90,85), science = c(88,92))
+long &lt;- wide |&gt; pivot_longer(cols = c(math, science), names_to = &quot;subject&quot;, values_to = &quot;score&quot;)
+
+# Long to wide (the reverse)
+long |&gt; pivot_wider(names_from = subject, values_from = score)
+</code></pre>
+<hr />
+<h1 id="part-iv-pro-r">PART IV — PRO R</h1>
+<h2 id="chapter-11-the-apply-family">Chapter 11: The Apply Family</h2>
+<p>Before the tidyverse, R's idiomatic way to avoid explicit loops was the <code>apply</code> family — you'll still see it constantly in existing code and base-R contexts.</p>
+<pre><code class="language-r">sapply(1:5, function(x) x^2)          # 1 4 9 16 25 — simplifies to a vector
+lapply(1:5, function(x) x^2)          # same, but always returns a list
+mapply(function(a,b) a+b, 1:3, 4:6)    # 5 7 9 — apply over multiple vectors in parallel
+
+# apply over rows/columns of a matrix or data frame
+m &lt;- matrix(1:6, nrow = 2)
+apply(m, 1, sum)   # row sums
+apply(m, 2, sum)   # column sums
+</code></pre>
+<h2 id="chapter-12-statistical-modeling-basics">Chapter 12: Statistical Modeling Basics</h2>
+<pre><code class="language-r"># Linear regression
+model &lt;- lm(age ~ dept, data = df)
+summary(model)
+
+# t-test
+t.test(df$age[df$dept == &quot;Eng&quot;], df$age[df$dept == &quot;Math&quot;])
+
+# Correlation
+cor(df$age, as.numeric(as.factor(df$dept)))
+</code></pre>
+<p>R's formula syntax (<code>y ~ x</code>) reads as "model y as a function of x," and shows up across nearly every statistical modeling function in the language — regression, ANOVA, and beyond.</p>
+<h2 id="chapter-13-writing-your-own-package-overview">Chapter 13: Writing Your Own Package (overview)</h2>
+<p>For code you reuse across projects, R packages are the standard unit of distribution:</p>
+<pre><code>mypackage/
+  DESCRIPTION
+  NAMESPACE
+  R/
+    my_functions.R
+  man/
+    (auto-generated documentation)
+</code></pre>
+<p>The <code>devtools</code> and <code>usethis</code> packages scaffold this structure for you (<code>usethis::create_package()</code>), and <code>devtools::document()</code> generates documentation from specially formatted comments (<code>roxygen2</code> style) above each function.</p>
+<h2 id="chapter-14-performance-tips">Chapter 14: Performance Tips</h2>
+<ul>
+<li>Vectorize instead of looping wherever possible — <code>numbers * 2</code> beats a <code>for</code> loop over every element, often by 10-100x.</li>
+<li>Use <code>data.table</code> instead of base data frames for very large datasets where speed matters.</li>
+<li>Preallocate vectors (<code>numeric(1000)</code>) instead of growing them one element at a time in a loop — repeated growth is one of the most common R performance traps.</li>
+<li>Profile with <code>Rprof()</code> or the RStudio Profiler before optimizing blindly.</li>
+</ul>
+<hr />
+<h2 id="appendix-suggested-practice-path">Appendix: Suggested Practice Path</h2>
+<ol>
+<li>Get comfortable thinking in vectors — rewrite any loop-based logic you write using vectorized operations instead.</li>
+<li>Load a real CSV dataset (Kaggle has plenty) and practice the five core dplyr verbs on it.</li>
+<li>Make three different plot types with ggplot2 on the same dataset.</li>
+<li>Run a simple linear regression and interpret <code>summary(model)</code> — R², coefficients, p-values.</li>
+<li>Once comfortable, try building a tiny personal package for functions you use often.</li>
+</ol>
+<p><em>End of book.</em></p>
+<div class="book-footer-nav"><a href="cpp.html">&larr; C++ book</a><a href="julia.html">Julia book &rarr;</a></div>
+  </main>
+</div>
+</body>
+</html>
