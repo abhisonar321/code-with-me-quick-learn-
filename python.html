@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Study Book — Code Shelf</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-book="python" style="--accent:#c77d00; --accent-soft:#fdf1de;">
+<div class="topbar">
+  <a href="index.html" class="brand"><span class="dot"></span>Code Shelf</a>
+  <nav><a href="index.html" class="">Shelf</a><a href="sql.html" class="">SQL</a><a href="python.html" class="active">Python</a><a href="java.html" class="">Java</a><a href="c.html" class="">C</a><a href="cpp.html" class="">C++</a></nav>
+</div>
+<div class="layout">
+  <nav class="toc">
+    <h2>Contents</h2>
+    <ul>
+<li class="toc-h2"><a href="#how-to-use-this-book">How to Use This Book</a></li>
+<li class="toc-h1"><a href="#part-i-foundations">PART I — FOUNDATIONS</a></li>
+<li class="toc-h2"><a href="#chapter-1-getting-started">Chapter 1: Getting Started</a></li>
+<li class="toc-h2"><a href="#chapter-2-variables-operators-and-type-basics">Chapter 2: Variables, Operators, and Type Basics</a></li>
+<li class="toc-h2"><a href="#chapter-3-control-flow">Chapter 3: Control Flow</a></li>
+<li class="toc-h1"><a href="#part-ii-core-building-blocks">PART II — CORE BUILDING BLOCKS</a></li>
+<li class="toc-h2"><a href="#chapter-4-functions">Chapter 4: Functions</a></li>
+<li class="toc-h2"><a href="#chapter-5-core-data-structures">Chapter 5: Core Data Structures</a></li>
+<li class="toc-h2"><a href="#chapter-6-strings-in-depth">Chapter 6: Strings in Depth</a></li>
+<li class="toc-h2"><a href="#chapter-7-modules-packages-and-the-standard-library">Chapter 7: Modules, Packages, and the Standard Library</a></li>
+<li class="toc-h2"><a href="#chapter-8-error-handling">Chapter 8: Error Handling</a></li>
+<li class="toc-h1"><a href="#part-iii-object-oriented-functional-python">PART III — OBJECT-ORIENTED &amp; FUNCTIONAL PYTHON</a></li>
+<li class="toc-h2"><a href="#chapter-9-classes-and-objects">Chapter 9: Classes and Objects</a></li>
+<li class="toc-h2"><a href="#chapter-10-iterators-generators-and-decorators">Chapter 10: Iterators, Generators, and Decorators</a></li>
+<li class="toc-h1"><a href="#part-iv-pro-python">PART IV — PRO PYTHON</a></li>
+<li class="toc-h2"><a href="#chapter-11-type-hints-and-static-checking">Chapter 11: Type Hints and Static Checking</a></li>
+<li class="toc-h2"><a href="#chapter-12-concurrency-threads-processes-and-async">Chapter 12: Concurrency — Threads, Processes, and Async</a></li>
+<li class="toc-h2"><a href="#chapter-13-performance-and-profiling">Chapter 13: Performance and Profiling</a></li>
+<li class="toc-h2"><a href="#chapter-14-testing">Chapter 14: Testing</a></li>
+<li class="toc-h2"><a href="#chapter-15-packaging-and-project-structure">Chapter 15: Packaging and Project Structure</a></li>
+<li class="toc-h2"><a href="#appendix-suggested-practice-path">Appendix: Suggested Practice Path</a></li>
+    </ul>
+  </nav>
+  <main>
+<h1 id="the-complete-python-study-book">The Complete Python Study Book</h1>
+<h3 id="from-beginner-to-pro">From Beginner to Pro</h3>
+<hr />
+<h2 id="how-to-use-this-book">How to Use This Book</h2>
+<p>Four parts, same structure as every book in this library:</p>
+<ol>
+<li><strong>Part I – Foundations</strong>: syntax, variables, control flow</li>
+<li><strong>Part II – Core Building Blocks</strong>: functions, data structures, modules</li>
+<li><strong>Part III – Object-Oriented &amp; Functional Python</strong>: classes, decorators, generators</li>
+<li><strong>Part IV – Pro Python</strong>: concurrency, performance, packaging, testing</li>
+</ol>
+<p>Run every example yourself in a Python 3.11+ REPL or script as you go.</p>
+<hr />
+<h1 id="part-i-foundations">PART I — FOUNDATIONS</h1>
+<h2 id="chapter-1-getting-started">Chapter 1: Getting Started</h2>
+<p>Python is an interpreted, dynamically-typed language prized for readability. Whitespace (indentation) defines code blocks — there are no curly braces.</p>
+<pre><code class="language-python"># A complete program
+print(&quot;Hello, world!&quot;)
+
+name = &quot;Ada&quot;
+print(f&quot;Hello, {name}!&quot;)   # f-strings: the modern way to format text
+</code></pre>
+<p>Run a file with <code>python3 filename.py</code>. Start an interactive session with <code>python3</code> alone.</p>
+<h3 id="comments-and-basic-types">Comments and basic types</h3>
+<pre><code class="language-python"># This is a comment
+x = 10          # int
+y = 3.14        # float
+name = &quot;Ada&quot;    # str
+is_valid = True # bool
+nothing = None  # Python's null
+</code></pre>
+<h3 id="exercise">Exercise</h3>
+<p>Write a program that stores your name and age in variables and prints a sentence using an f-string.</p>
+<hr />
+<h2 id="chapter-2-variables-operators-and-type-basics">Chapter 2: Variables, Operators, and Type Basics</h2>
+<p>Python variables are names bound to objects — you don't declare a type, but every value has one.</p>
+<pre><code class="language-python">type(10)        # &lt;class 'int'&gt;
+type(3.14)      # &lt;class 'float'&gt;
+type(&quot;hi&quot;)      # &lt;class 'str'&gt;
+type([1, 2])    # &lt;class 'list'&gt;
+</code></pre>
+<h3 id="arithmetic">Arithmetic</h3>
+<pre><code class="language-python">7 // 2   # 3   (floor division)
+7 % 2    # 1   (modulo)
+2 ** 10  # 1024 (exponent)
+</code></pre>
+<h3 id="type-conversion">Type conversion</h3>
+<pre><code class="language-python">int(&quot;42&quot;)        # 42
+float(&quot;3.14&quot;)     # 3.14
+str(42)           # &quot;42&quot;
+</code></pre>
+<h3 id="common-mistake">Common mistake</h3>
+<p><code>5 / 2</code> gives <code>2.5</code> (true division) in Python 3, while <code>5 // 2</code> gives <code>2</code> (floor division) — mixing these up is a frequent source of off-by-fraction bugs.</p>
+<hr />
+<h2 id="chapter-3-control-flow">Chapter 3: Control Flow</h2>
+<pre><code class="language-python">age = 20
+
+if age &lt; 13:
+    print(&quot;child&quot;)
+elif age &lt; 20:
+    print(&quot;teen&quot;)
+else:
+    print(&quot;adult&quot;)
+
+# Loops
+for i in range(5):        # 0,1,2,3,4
+    print(i)
+
+n = 5
+while n &gt; 0:
+    print(n)
+    n -= 1
+
+# Loop control
+for i in range(10):
+    if i == 3:
+        continue   # skip this iteration
+    if i == 7:
+        break      # stop the loop
+    print(i)
+</code></pre>
+<h3 id="truthiness">Truthiness</h3>
+<p>Empty collections, <code>0</code>, <code>""</code>, and <code>None</code> are all "falsy". Everything else is "truthy":</p>
+<pre><code class="language-python">if []:        # False, doesn't execute
+if [1]:       # True
+if &quot;&quot;:        # False
+if &quot;text&quot;:    # True
+</code></pre>
+<h3 id="exercises">Exercises</h3>
+<ol>
+<li>Print all even numbers from 1 to 20 using a <code>for</code> loop and <code>if</code>.</li>
+<li>Write a program using <code>while</code> that counts down from 10 to 1, then prints "Liftoff!".</li>
+</ol>
+<hr />
+<h1 id="part-ii-core-building-blocks">PART II — CORE BUILDING BLOCKS</h1>
+<h2 id="chapter-4-functions">Chapter 4: Functions</h2>
+<pre><code class="language-python">def greet(name, greeting=&quot;Hello&quot;):   # default argument
+    return f&quot;{greeting}, {name}!&quot;
+
+print(greet(&quot;Ada&quot;))                  # Hello, Ada!
+print(greet(&quot;Ada&quot;, greeting=&quot;Hi&quot;))   # Hi, Ada!
+
+# *args and **kwargs: variable-length arguments
+def total(*numbers):
+    return sum(numbers)
+
+def describe(**details):
+    for key, value in details.items():
+        print(f&quot;{key}: {value}&quot;)
+
+total(1, 2, 3)                 # 6
+describe(name=&quot;Ada&quot;, age=30)
+</code></pre>
+<h3 id="lambda-functions-small-anonymous-functions">Lambda functions (small anonymous functions)</h3>
+<pre><code class="language-python">square = lambda x: x ** 2
+square(5)   # 25
+
+# Commonly used with sorted, map, filter
+names = [&quot;Charlie&quot;, &quot;al&quot;, &quot;Bob&quot;]
+sorted(names, key=lambda s: s.lower())
+</code></pre>
+<h3 id="scope">Scope</h3>
+<p>Variables defined inside a function are local unless declared <code>global</code>. Prefer passing values in and returning results out over mutating globals.</p>
+<h3 id="exercise_1">Exercise</h3>
+<p>Write a function <code>is_prime(n)</code> that returns <code>True</code>/<code>False</code>. Test it on 2, 15, and 17.</p>
+<details><summary>Answer</summary>
+
+
+<pre><code class="language-python">def is_prime(n):
+    if n &lt; 2:
+        return False
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+</code></pre>
+
+</details>
+
+<hr />
+<h2 id="chapter-5-core-data-structures">Chapter 5: Core Data Structures</h2>
+<h3 id="lists-ordered-mutable">Lists — ordered, mutable</h3>
+<pre><code class="language-python">fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;]
+fruits.append(&quot;date&quot;)
+fruits[0]              # &quot;apple&quot;
+fruits[-1]              # &quot;date&quot; (last item)
+fruits[1:3]              # [&quot;banana&quot;, &quot;cherry&quot;] (slicing)
+len(fruits)              # 4
+
+# List comprehension — the Pythonic way to build lists
+squares = [x ** 2 for x in range(10)]
+evens = [x for x in range(20) if x % 2 == 0]
+</code></pre>
+<h3 id="tuples-ordered-immutable">Tuples — ordered, immutable</h3>
+<pre><code class="language-python">point = (3, 4)
+x, y = point   # unpacking
+</code></pre>
+<h3 id="dictionaries-keyvalue-pairs">Dictionaries — key/value pairs</h3>
+<pre><code class="language-python">person = {&quot;name&quot;: &quot;Ada&quot;, &quot;age&quot;: 30}
+person[&quot;name&quot;]                 # &quot;Ada&quot;
+person.get(&quot;email&quot;, &quot;n/a&quot;)     # safe access with default
+person[&quot;email&quot;] = &quot;ada@x.com&quot;  # add/update
+
+for key, value in person.items():
+    print(key, value)
+
+# Dict comprehension
+squares = {x: x**2 for x in range(5)}
+</code></pre>
+<h3 id="sets-unordered-unique-values">Sets — unordered, unique values</h3>
+<pre><code class="language-python">a = {1, 2, 3}
+b = {2, 3, 4}
+a | b   # union {1,2,3,4}
+a &amp; b   # intersection {2,3}
+a - b   # difference {1}
+</code></pre>
+<h3 id="common-mistake_1">Common mistake</h3>
+<p>Lists and dicts are mutable — assigning <code>b = a</code> doesn't copy, it aliases the same object. Use <code>a.copy()</code> or <code>list(a)</code> for a real copy.</p>
+<h3 id="exercises_1">Exercises</h3>
+<ol>
+<li>Given <code>["apple", "banana", "kiwi", "fig"]</code>, write a list comprehension returning only words longer than 3 letters.</li>
+<li>Build a dictionary counting how many times each word appears in a list of words.</li>
+</ol>
+<details><summary>Answers</summary>
+
+
+<pre><code class="language-python"># 1
+words = [&quot;apple&quot;, &quot;banana&quot;, &quot;kiwi&quot;, &quot;fig&quot;]
+long_words = [w for w in words if len(w) &gt; 3]
+
+# 2
+words = [&quot;a&quot;, &quot;b&quot;, &quot;a&quot;, &quot;c&quot;, &quot;b&quot;, &quot;a&quot;]
+counts = {}
+for w in words:
+    counts[w] = counts.get(w, 0) + 1
+</code></pre>
+
+</details>
+
+<hr />
+<h2 id="chapter-6-strings-in-depth">Chapter 6: Strings in Depth</h2>
+<pre><code class="language-python">s = &quot;Hello, World&quot;
+s.lower()          # &quot;hello, world&quot;
+s.upper()          # &quot;HELLO, WORLD&quot;
+s.split(&quot;, &quot;)       # [&quot;Hello&quot;, &quot;World&quot;]
+&quot;-&quot;.join([&quot;a&quot;,&quot;b&quot;,&quot;c&quot;])  # &quot;a-b-c&quot;
+s.replace(&quot;World&quot;, &quot;Python&quot;)
+s.strip()           # remove leading/trailing whitespace
+s.startswith(&quot;Hello&quot;)   # True
+
+# f-strings support expressions and formatting
+pi = 3.14159
+f&quot;{pi:.2f}&quot;          # &quot;3.14&quot;
+f&quot;{'x' * 3}&quot;          # &quot;xxx&quot;
+</code></pre>
+<hr />
+<h2 id="chapter-7-modules-packages-and-the-standard-library">Chapter 7: Modules, Packages, and the Standard Library</h2>
+<pre><code class="language-python">import math
+math.sqrt(16)     # 4.0
+
+from datetime import date
+today = date.today()
+
+import random
+random.randint(1, 6)   # dice roll
+</code></pre>
+<p>Organize larger programs into modules (<code>.py</code> files) and packages (directories with <code>__init__.py</code>). Import your own modules the same way:</p>
+<pre><code class="language-python"># mymodule.py
+def helper():
+    return &quot;helping&quot;
+
+# main.py
+from mymodule import helper
+</code></pre>
+<h3 id="virtual-environments">Virtual environments</h3>
+<p>Isolate project dependencies:</p>
+<pre><code class="language-bash">python3 -m venv venv
+source venv/bin/activate   # macOS/Linux
+pip install requests
+</code></pre>
+<hr />
+<h2 id="chapter-8-error-handling">Chapter 8: Error Handling</h2>
+<pre><code class="language-python">try:
+    result = 10 / 0
+except ZeroDivisionError:
+    print(&quot;Can't divide by zero&quot;)
+except (ValueError, TypeError) as e:
+    print(f&quot;Bad input: {e}&quot;)
+else:
+    print(&quot;Ran fine, no exception&quot;)  # only runs if no exception
+finally:
+    print(&quot;Always runs&quot;)             # cleanup code
+
+# Raising your own exceptions
+def withdraw(balance, amount):
+    if amount &gt; balance:
+        raise ValueError(&quot;Insufficient funds&quot;)
+    return balance - amount
+
+# Custom exception classes
+class InsufficientFundsError(Exception):
+    pass
+</code></pre>
+<h3 id="common-mistake_2">Common mistake</h3>
+<p>A bare <code>except:</code> catches everything, including <code>KeyboardInterrupt</code> and typos in your own code (<code>NameError</code>). Always catch specific exception types.</p>
+<hr />
+<h1 id="part-iii-object-oriented-functional-python">PART III — OBJECT-ORIENTED &amp; FUNCTIONAL PYTHON</h1>
+<h2 id="chapter-9-classes-and-objects">Chapter 9: Classes and Objects</h2>
+<pre><code class="language-python">class Dog:
+    species = &quot;Canis familiaris&quot;      # class attribute, shared
+
+    def __init__(self, name, age):    # constructor
+        self.name = name              # instance attribute
+        self.age = age
+
+    def bark(self):
+        return f&quot;{self.name} says woof!&quot;
+
+    def __repr__(self):               # debug-friendly string representation
+        return f&quot;Dog({self.name!r}, {self.age})&quot;
+
+rex = Dog(&quot;Rex&quot;, 3)
+rex.bark()          # &quot;Rex says woof!&quot;
+print(rex)          # Dog('Rex', 3)
+</code></pre>
+<h3 id="inheritance">Inheritance</h3>
+<pre><code class="language-python">class Puppy(Dog):
+    def __init__(self, name):
+        super().__init__(name, age=0)   # call parent constructor
+
+    def bark(self):                     # override
+        return f&quot;{self.name} yips!&quot;
+</code></pre>
+<h3 id="properties-computed-attributes-with-attribute-style-access">Properties — computed attributes with attribute-style access</h3>
+<pre><code class="language-python">class Circle:
+    def __init__(self, radius):
+        self.radius = radius
+
+    @property
+    def area(self):
+        return 3.14159 * self.radius ** 2
+
+c = Circle(2)
+c.area   # 12.566... — called like an attribute, not a method
+</code></pre>
+<h3 id="dataclasses-less-boilerplate-for-simple-data-holding-classes">Dataclasses — less boilerplate for simple data-holding classes</h3>
+<pre><code class="language-python">from dataclasses import dataclass
+
+@dataclass
+class Point:
+    x: int
+    y: int
+
+p = Point(3, 4)   # __init__ and __repr__ auto-generated
+</code></pre>
+<hr />
+<h2 id="chapter-10-iterators-generators-and-decorators">Chapter 10: Iterators, Generators, and Decorators</h2>
+<h3 id="generators-lazily-produce-values-one-at-a-time-memory-efficient">Generators — lazily produce values one at a time (memory-efficient)</h3>
+<pre><code class="language-python">def countdown(n):
+    while n &gt; 0:
+        yield n
+        n -= 1
+
+for num in countdown(3):
+    print(num)   # 3, 2, 1
+
+# Generator expression
+squares = (x**2 for x in range(1000000))   # doesn't build the whole list in memory
+</code></pre>
+<h3 id="decorators-wrap-a-function-to-add-behavior">Decorators — wrap a function to add behavior</h3>
+<pre><code class="language-python">import time
+
+def timer(func):
+    def wrapper(*args, **kwargs):
+        start = time.time()
+        result = func(*args, **kwargs)
+        print(f&quot;{func.__name__} took {time.time()-start:.4f}s&quot;)
+        return result
+    return wrapper
+
+@timer
+def slow_add(a, b):
+    time.sleep(1)
+    return a + b
+
+slow_add(2, 3)   # prints timing, returns 5
+</code></pre>
+<h3 id="context-managers-the-with-statement">Context managers — the <code>with</code> statement</h3>
+<pre><code class="language-python">with open(&quot;file.txt&quot;, &quot;r&quot;) as f:
+    contents = f.read()
+# file is automatically closed here, even if an exception occurs
+</code></pre>
+<hr />
+<h1 id="part-iv-pro-python">PART IV — PRO PYTHON</h1>
+<h2 id="chapter-11-type-hints-and-static-checking">Chapter 11: Type Hints and Static Checking</h2>
+<pre><code class="language-python">def add(a: int, b: int) -&gt; int:
+    return a + b
+
+from typing import List, Optional
+
+def find_user(user_id: int) -&gt; Optional[str]:
+    ...
+
+def get_names(users: List[dict]) -&gt; List[str]:
+    ...
+</code></pre>
+<p>Type hints don't change runtime behavior — they're for tools like <code>mypy</code> and your editor to catch bugs before running the code. Add them incrementally to any codebase.</p>
+<h2 id="chapter-12-concurrency-threads-processes-and-async">Chapter 12: Concurrency — Threads, Processes, and Async</h2>
+<p>Python has three main concurrency models, each suited to a different bottleneck:</p>
+<pre><code class="language-python"># Threading — good for I/O-bound work (network calls, file I/O)
+from concurrent.futures import ThreadPoolExecutor
+
+def fetch(url):
+    ...
+
+with ThreadPoolExecutor(max_workers=5) as executor:
+    results = list(executor.map(fetch, urls))
+
+# Multiprocessing — good for CPU-bound work (bypasses the GIL)
+from concurrent.futures import ProcessPoolExecutor
+
+with ProcessPoolExecutor() as executor:
+    results = list(executor.map(cpu_heavy_function, data))
+
+# asyncio — good for massive numbers of concurrent I/O operations
+import asyncio
+
+async def fetch_async(url):
+    await asyncio.sleep(1)   # simulate network call
+    return f&quot;data from {url}&quot;
+
+async def main():
+    results = await asyncio.gather(*(fetch_async(u) for u in urls))
+
+asyncio.run(main())
+</code></pre>
+<p><strong>Key insight — the GIL</strong>: CPython's Global Interpreter Lock means only one thread executes Python bytecode at a time. Threads help with I/O waits, not CPU-bound math; for CPU-bound parallelism, use separate processes instead.</p>
+<h2 id="chapter-13-performance-and-profiling">Chapter 13: Performance and Profiling</h2>
+<pre><code class="language-python">import cProfile
+cProfile.run('my_function()')
+
+# Quick timing
+import timeit
+timeit.timeit('sum(range(1000))', number=10000)
+</code></pre>
+<h3 id="practical-tips">Practical tips</h3>
+<ul>
+<li>Use built-in functions and comprehensions over manual loops — they're implemented in C and much faster</li>
+<li>Use <code>set</code>/<code>dict</code> for membership checks (<code>in</code>) instead of <code>list</code> — O(1) vs O(n)</li>
+<li>Avoid repeated string concatenation in a loop; use <code>"".join(parts)</code> instead</li>
+<li>Profile before optimizing — guessing at bottlenecks wastes effort</li>
+</ul>
+<h2 id="chapter-14-testing">Chapter 14: Testing</h2>
+<pre><code class="language-python"># test_math_utils.py
+import pytest
+from math_utils import is_prime
+
+def test_is_prime_true():
+    assert is_prime(17) == True
+
+def test_is_prime_false():
+    assert is_prime(15) == False
+
+def test_is_prime_edge_cases():
+    assert is_prime(1) == False
+    assert is_prime(2) == True
+</code></pre>
+<p>Run with <code>pytest</code>. Good tests are fast, independent of each other, and check one behavior each.</p>
+<h2 id="chapter-15-packaging-and-project-structure">Chapter 15: Packaging and Project Structure</h2>
+<p>A typical modern project layout:</p>
+<pre><code>myproject/
+  pyproject.toml
+  src/
+    myproject/
+      __init__.py
+      core.py
+  tests/
+    test_core.py
+</code></pre>
+<p><code>pyproject.toml</code> declares metadata and dependencies (the modern replacement for a bare <code>setup.py</code>). Use <code>pip install -e .</code> during development to install your project in "editable" mode.</p>
+<hr />
+<h2 id="appendix-suggested-practice-path">Appendix: Suggested Practice Path</h2>
+<ol>
+<li>Solidify Part I/II with small scripts: a calculator, a to-do list, a word-frequency counter.</li>
+<li>Build a class-based project (Part III) — e.g., a simple bank account simulator with deposit/withdraw/transaction history.</li>
+<li>Write tests for everything you build, from the start — it's a habit, not an afterthought.</li>
+<li>Once comfortable, try <code>asyncio</code> with a real I/O task (fetching several URLs concurrently).</li>
+<li>Read the source of a small, well-written open-source Python library to see idiomatic style in practice.</li>
+</ol>
+<p><em>End of book.</em></p>
+<div class="book-footer-nav"><a href="sql.html">&larr; SQL book</a><a href="java.html">Java book &rarr;</a></div>
+  </main>
+</div>
+</body>
+</html>

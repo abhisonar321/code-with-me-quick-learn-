@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C++ Study Book — Code Shelf</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-book="cpp" style="--accent:#6a4fb0; --accent-soft:#efeafb;">
+<div class="topbar">
+  <a href="index.html" class="brand"><span class="dot"></span>Code Shelf</a>
+  <nav><a href="index.html" class="">Shelf</a><a href="sql.html" class="">SQL</a><a href="python.html" class="">Python</a><a href="java.html" class="">Java</a><a href="c.html" class="">C</a><a href="cpp.html" class="active">C++</a></nav>
+</div>
+<div class="layout">
+  <nav class="toc">
+    <h2>Contents</h2>
+    <ul>
+<li class="toc-h2"><a href="#how-to-use-this-book">How to Use This Book</a></li>
+<li class="toc-h1"><a href="#part-i-foundations">PART I — FOUNDATIONS</a></li>
+<li class="toc-h2"><a href="#chapter-1-your-first-c-program">Chapter 1: Your First C++ Program</a></li>
+<li class="toc-h2"><a href="#chapter-2-variables-and-types">Chapter 2: Variables and Types</a></li>
+<li class="toc-h2"><a href="#chapter-3-control-flow">Chapter 3: Control Flow</a></li>
+<li class="toc-h1"><a href="#part-ii-core-building-blocks">PART II — CORE BUILDING BLOCKS</a></li>
+<li class="toc-h2"><a href="#chapter-4-functions">Chapter 4: Functions</a></li>
+<li class="toc-h2"><a href="#chapter-5-arrays-and-vectors">Chapter 5: Arrays and Vectors</a></li>
+<li class="toc-h2"><a href="#chapter-6-strings">Chapter 6: Strings</a></li>
+<li class="toc-h2"><a href="#chapter-7-the-standard-template-library-stl-maps-and-sets">Chapter 7: The Standard Template Library (STL) — Maps and Sets</a></li>
+<li class="toc-h1"><a href="#part-iii-object-oriented-c">PART III — OBJECT-ORIENTED C++</a></li>
+<li class="toc-h2"><a href="#chapter-8-classes-and-objects">Chapter 8: Classes and Objects</a></li>
+<li class="toc-h2"><a href="#chapter-9-inheritance-and-polymorphism">Chapter 9: Inheritance and Polymorphism</a></li>
+<li class="toc-h1"><a href="#part-iv-pro-c">PART IV — PRO C++</a></li>
+<li class="toc-h2"><a href="#chapter-10-references">Chapter 10: References</a></li>
+<li class="toc-h2"><a href="#chapter-11-smart-pointers-modern-memory-management">Chapter 11: Smart Pointers — Modern Memory Management</a></li>
+<li class="toc-h2"><a href="#chapter-12-templates">Chapter 12: Templates</a></li>
+<li class="toc-h2"><a href="#chapter-13-raii-and-modern-c-best-practices">Chapter 13: RAII and Modern C++ Best Practices</a></li>
+<li class="toc-h2"><a href="#appendix-suggested-practice-path">Appendix: Suggested Practice Path</a></li>
+    </ul>
+  </nav>
+  <main>
+<h1 id="the-complete-c-study-book">The Complete C++ Study Book</h1>
+<h3 id="from-beginner-to-pro">From Beginner to Pro</h3>
+<hr />
+<h2 id="how-to-use-this-book">How to Use This Book</h2>
+<p>C++ is often described as "C with a lot more added on top" — and that's a fair starting mental model. Everything you'd learn in the C book still applies; C++ layers object-oriented programming, safer memory tools, and a large standard library on top of it. If you've already read this library's C book, many early chapters here will feel familiar with new vocabulary. If you're starting fresh, this book explains everything from scratch.</p>
+<p>Four parts:
+1. <strong>Part I – Foundations</strong>: syntax, variables, control flow
+2. <strong>Part II – Core Building Blocks</strong>: functions, arrays, the Standard Template Library (STL)
+3. <strong>Part III – Object-Oriented C++</strong>: classes, inheritance, polymorphism
+4. <strong>Part IV – Pro C++</strong>: references, smart pointers, templates, modern C++ practices</p>
+<p>Compile with <code>g++ filename.cpp -o program -std=c++17</code> and run with <code>./program</code>.</p>
+<hr />
+<h1 id="part-i-foundations">PART I — FOUNDATIONS</h1>
+<h2 id="chapter-1-your-first-c-program">Chapter 1: Your First C++ Program</h2>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; &quot;Hello, world!&quot; &lt;&lt; endl;
+    return 0;
+}
+</code></pre>
+<ul>
+<li><code>#include &lt;iostream&gt;</code> brings in input/output tools (<code>cout</code> for printing, <code>cin</code> for reading input).</li>
+<li><code>cout &lt;&lt; "text" &lt;&lt; endl;</code> sends text to the screen; <code>&lt;&lt;</code> is the "insertion" operator, and <code>endl</code> starts a new line.</li>
+<li><code>using namespace std;</code> lets you write <code>cout</code> instead of the fully qualified <code>std::cout</code> — fine for learning, though larger real projects often avoid blanket <code>using namespace std;</code> to prevent naming collisions.</li>
+</ul>
+<p>Compile and run:</p>
+<pre><code class="language-bash">g++ hello.cpp -o hello -std=c++17
+./hello
+</code></pre>
+<hr />
+<h2 id="chapter-2-variables-and-types">Chapter 2: Variables and Types</h2>
+<pre><code class="language-cpp">int age = 25;
+double price = 19.99;
+bool isStudent = true;
+char grade = 'A';
+string name = &quot;Ada&quot;;       // needs #include &lt;string&gt;
+
+cout &lt;&lt; &quot;Age: &quot; &lt;&lt; age &lt;&lt; &quot;, Price: &quot; &lt;&lt; price &lt;&lt; endl;
+
+// cin reads input
+int x;
+cout &lt;&lt; &quot;Enter a number: &quot;;
+cin &gt;&gt; x;
+</code></pre>
+<p>C++ is statically typed like C — every variable's type is fixed at declaration. The <code>string</code> type (capital <code>S</code> not required, unlike Java) is much friendlier than C's raw <code>char</code> arrays, and is one of the first big quality-of-life upgrades C++ gives you over C.</p>
+<h3 id="auto-let-the-compiler-infer-the-type"><code>auto</code> — let the compiler infer the type</h3>
+<pre><code class="language-cpp">auto count = 10;          // inferred as int
+auto price = 19.99;       // inferred as double
+</code></pre>
+<p>Useful for long or complex types later on, but for beginners, writing the type explicitly is often clearer while you're still learning to recognize types by sight.</p>
+<hr />
+<h2 id="chapter-3-control-flow">Chapter 3: Control Flow</h2>
+<p>Identical shape to C:</p>
+<pre><code class="language-cpp">int age = 20;
+
+if (age &lt; 13) {
+    cout &lt;&lt; &quot;child&quot; &lt;&lt; endl;
+} else if (age &lt; 20) {
+    cout &lt;&lt; &quot;teen&quot; &lt;&lt; endl;
+} else {
+    cout &lt;&lt; &quot;adult&quot; &lt;&lt; endl;
+}
+
+for (int i = 0; i &lt; 5; i++) {
+    cout &lt;&lt; i &lt;&lt; endl;
+}
+
+int n = 5;
+while (n &gt; 0) {
+    cout &lt;&lt; n &lt;&lt; endl;
+    n--;
+}
+</code></pre>
+<h3 id="exercise">Exercise</h3>
+<p>Write a program that reads an integer from the user with <code>cin</code> and prints whether it's even or odd.</p>
+<details><summary>Answer</summary>
+
+
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cout &lt;&lt; &quot;Enter a number: &quot;;
+    cin &gt;&gt; n;
+    if (n % 2 == 0) cout &lt;&lt; &quot;Even&quot; &lt;&lt; endl;
+    else cout &lt;&lt; &quot;Odd&quot; &lt;&lt; endl;
+    return 0;
+}
+</code></pre>
+
+</details>
+
+<hr />
+<h1 id="part-ii-core-building-blocks">PART II — CORE BUILDING BLOCKS</h1>
+<h2 id="chapter-4-functions">Chapter 4: Functions</h2>
+<pre><code class="language-cpp">int add(int a, int b) {
+    return a + b;
+}
+
+int main() {
+    cout &lt;&lt; add(2, 3) &lt;&lt; endl;   // 5
+    return 0;
+}
+</code></pre>
+<h3 id="default-arguments-c-doesnt-have-these-a-nice-c-addition">Default arguments (C doesn't have these — a nice C++ addition)</h3>
+<pre><code class="language-cpp">double calculateTotal(double price, double taxRate = 0.08) {
+    return price * (1 + taxRate);
+}
+
+calculateTotal(100);        // uses default 0.08
+calculateTotal(100, 0.05);  // overrides it
+</code></pre>
+<h3 id="function-overloading-same-name-different-parameter-types-also-unavailable-in-plain-c">Function overloading — same name, different parameter types (also unavailable in plain C)</h3>
+<pre><code class="language-cpp">int add(int a, int b) { return a + b; }
+double add(double a, double b) { return a + b; }
+</code></pre>
+<hr />
+<h2 id="chapter-5-arrays-and-vectors">Chapter 5: Arrays and Vectors</h2>
+<p>Raw C-style arrays work in C++ too, with the same fixed-size limitation as in C:</p>
+<pre><code class="language-cpp">int numbers[5] = {1, 2, 3, 4, 5};
+</code></pre>
+<p>But C++'s standard library gives you <code>vector</code> — a resizable array, and the tool you should reach for by default:</p>
+<pre><code class="language-cpp">#include &lt;vector&gt;
+
+vector&lt;int&gt; numbers = {1, 2, 3};
+numbers.push_back(4);        // add to the end
+numbers[0]                   // 1
+numbers.size()                // 4
+numbers.pop_back();           // remove the last element
+
+for (int n : numbers) {       // range-based for loop
+    cout &lt;&lt; n &lt;&lt; endl;
+}
+</code></pre>
+<h3 id="common-beginner-mistake">Common beginner mistake</h3>
+<p>Reaching for a raw array out of habit from C. Unless you have a specific reason (fixed, tiny, performance-critical data), prefer <code>vector</code> — it manages its own memory and resizes safely.</p>
+<hr />
+<h2 id="chapter-6-strings">Chapter 6: Strings</h2>
+<pre><code class="language-cpp">#include &lt;string&gt;
+
+string name = &quot;Ada&quot;;
+name.length()               // 3
+name + &quot; Lovelace&quot;           // concatenation with +
+name.substr(0, 2)            // &quot;Ad&quot;
+name.find(&quot;da&quot;)              // 1 (index where found)
+name == &quot;Ada&quot;                 // true — == works correctly on string content, unlike C's char arrays!
+
+for (char c : name) {
+    cout &lt;&lt; c &lt;&lt; endl;
+}
+</code></pre>
+<p>C++'s <code>string</code> fixes the exact pain point that trips up C beginners (Chapter 6 of the C book): you can compare, copy, and resize strings naturally, without manually managing a null terminator.</p>
+<hr />
+<h2 id="chapter-7-the-standard-template-library-stl-maps-and-sets">Chapter 7: The Standard Template Library (STL) — Maps and Sets</h2>
+<pre><code class="language-cpp">#include &lt;map&gt;
+#include &lt;set&gt;
+#include &lt;unordered_map&gt;
+
+// map: ordered key-value pairs (sorted by key)
+map&lt;string, int&gt; ages;
+ages[&quot;Ada&quot;] = 30;
+ages[&quot;Grace&quot;] = 45;
+cout &lt;&lt; ages[&quot;Ada&quot;] &lt;&lt; endl;       // 30
+
+for (auto&amp; pair : ages) {
+    cout &lt;&lt; pair.first &lt;&lt; &quot;: &quot; &lt;&lt; pair.second &lt;&lt; endl;
+}
+
+// unordered_map: hash-based, faster average lookup, no ordering guarantee
+unordered_map&lt;string, int&gt; fastAges;
+
+// set: unique, sorted values
+set&lt;int&gt; uniqueNumbers = {3, 1, 2, 3};   // stored as {1, 2, 3}
+</code></pre>
+<h3 id="exercise_1">Exercise</h3>
+<p>Use a <code>map&lt;string, int&gt;</code> to count word frequency in a <code>vector&lt;string&gt;</code> of words.</p>
+<details><summary>Answer</summary>
+
+
+<pre><code class="language-cpp">vector&lt;string&gt; words = {&quot;a&quot;, &quot;b&quot;, &quot;a&quot;, &quot;c&quot;, &quot;b&quot;, &quot;a&quot;};
+map&lt;string, int&gt; counts;
+for (const string&amp; w : words) {
+    counts[w]++;
+}
+</code></pre>
+
+</details>
+
+<hr />
+<h1 id="part-iii-object-oriented-c">PART III — OBJECT-ORIENTED C++</h1>
+<h2 id="chapter-8-classes-and-objects">Chapter 8: Classes and Objects</h2>
+<pre><code class="language-cpp">class Dog {
+private:
+    string name;
+    int age;
+
+public:
+    Dog(string name, int age) {   // constructor
+        this-&gt;name = name;
+        this-&gt;age = age;
+    }
+
+    string bark() {
+        return name + &quot; says woof!&quot;;
+    }
+};
+
+int main() {
+    Dog rex(&quot;Rex&quot;, 3);
+    cout &lt;&lt; rex.bark() &lt;&lt; endl;
+    return 0;
+}
+</code></pre>
+<p><code>private</code> fields (<code>name</code>, <code>age</code>) are only accessible inside the class; <code>public</code> methods form the class's interface to the outside world — the same encapsulation idea as Java, with different keywords.</p>
+<h3 id="constructor-initializer-lists-the-idiomatic-c-way-to-set-fields">Constructor initializer lists (the idiomatic C++ way to set fields)</h3>
+<pre><code class="language-cpp">class Dog {
+    string name;
+    int age;
+public:
+    Dog(string name, int age) : name(name), age(age) {}   // preferred over assigning in the body
+};
+</code></pre>
+<h2 id="chapter-9-inheritance-and-polymorphism">Chapter 9: Inheritance and Polymorphism</h2>
+<pre><code class="language-cpp">class Animal {
+protected:
+    string name;
+public:
+    Animal(string name) : name(name) {}
+
+    virtual string speak() {          // &quot;virtual&quot; enables polymorphism
+        return name + &quot; makes a sound&quot;;
+    }
+};
+
+class Cat : public Animal {
+public:
+    Cat(string name) : Animal(name) {}
+
+    string speak() override {          // &quot;override&quot; documents intent, catches mistakes
+        return name + &quot; says meow&quot;;
+    }
+};
+
+Animal* a = new Cat(&quot;Whiskers&quot;);
+cout &lt;&lt; a-&gt;speak() &lt;&lt; endl;   // &quot;Whiskers says meow&quot;
+delete a;                       // manual cleanup — see Chapter 11 on why smart pointers help here
+</code></pre>
+<p>The <code>virtual</code> keyword is essential: without it, calling <code>speak()</code> through an <code>Animal*</code> pointer would always run <code>Animal</code>'s version, even if the object is really a <code>Cat</code>. This is a common C++-specific gotcha that Java handles automatically.</p>
+<hr />
+<h1 id="part-iv-pro-c">PART IV — PRO C++</h1>
+<h2 id="chapter-10-references">Chapter 10: References</h2>
+<p>A reference is an alias for an existing variable — similar in spirit to a pointer, but it can never be reassigned or be null, which makes it simpler and safer for many everyday uses.</p>
+<pre><code class="language-cpp">void increment(int &amp;x) {   // x is a reference to the caller's variable
+    x++;
+}
+
+int main() {
+    int n = 5;
+    increment(n);
+    cout &lt;&lt; n &lt;&lt; endl;   // 6 — changed directly, no &amp; or * needed at the call site
+    return 0;
+}
+</code></pre>
+<p><strong>When to use a reference vs. a pointer:</strong> use a reference when a value will always exist and you never need to "point to nothing" or reassign what you're pointing at; use a pointer when you need nullability, reassignment, or dynamic memory.</p>
+<h2 id="chapter-11-smart-pointers-modern-memory-management">Chapter 11: Smart Pointers — Modern Memory Management</h2>
+<p>Raw <code>new</code>/<code>delete</code> (like C's <code>malloc</code>/<code>free</code>) requires perfect manual bookkeeping. Modern C++ instead uses <strong>smart pointers</strong> that automatically free memory when it's no longer needed.</p>
+<pre><code class="language-cpp">#include &lt;memory&gt;
+
+// unique_ptr: sole ownership, freed automatically when it goes out of scope
+unique_ptr&lt;Dog&gt; myDog = make_unique&lt;Dog&gt;(&quot;Rex&quot;, 3);
+cout &lt;&lt; myDog-&gt;bark() &lt;&lt; endl;
+// no delete needed — freed automatically at end of scope
+
+// shared_ptr: shared ownership, freed when the LAST owner goes out of scope
+shared_ptr&lt;Dog&gt; a = make_shared&lt;Dog&gt;(&quot;Buddy&quot;, 5);
+shared_ptr&lt;Dog&gt; b = a;   // both now share ownership
+</code></pre>
+<p><strong>Modern C++ guidance</strong>: prefer smart pointers over raw <code>new</code>/<code>delete</code> by default. They eliminate the two big C-style memory bugs (leaks and use-after-free) in the vast majority of everyday code, at essentially no performance cost.</p>
+<h2 id="chapter-12-templates">Chapter 12: Templates</h2>
+<p>Templates let you write a function or class that works with any type, similar in purpose to Java's generics.</p>
+<pre><code class="language-cpp">template &lt;typename T&gt;
+T maxValue(T a, T b) {
+    return (a &gt; b) ? a : b;
+}
+
+maxValue(3, 7);          // works with int
+maxValue(3.5, 2.1);      // works with double
+maxValue(string(&quot;a&quot;), string(&quot;b&quot;));  // works with string
+
+template &lt;typename T&gt;
+class Box {
+    T contents;
+public:
+    void put(T item) { contents = item; }
+    T get() { return contents; }
+};
+
+Box&lt;int&gt; intBox;
+Box&lt;string&gt; stringBox;
+</code></pre>
+<h2 id="chapter-13-raii-and-modern-c-best-practices">Chapter 13: RAII and Modern C++ Best Practices</h2>
+<p><strong>RAII</strong> (Resource Acquisition Is Initialization) is C++'s core idiom: tie a resource's lifetime (memory, a file handle, a lock) to an object's lifetime, so it's automatically released when that object goes out of scope. Smart pointers are one example; file streams are another:</p>
+<pre><code class="language-cpp">#include &lt;fstream&gt;
+
+{
+    ofstream file(&quot;data.txt&quot;);
+    file &lt;&lt; &quot;Hello, file!&quot; &lt;&lt; endl;
+}   // file automatically closed here, when it goes out of scope
+</code></pre>
+<h3 id="modern-practices-checklist">Modern practices checklist</h3>
+<ol>
+<li>Prefer <code>vector</code> and <code>string</code> over raw arrays and C-style char buffers.</li>
+<li>Prefer smart pointers over raw <code>new</code>/<code>delete</code>.</li>
+<li>Use <code>const</code> wherever a value shouldn't change — it documents intent and lets the compiler help you.</li>
+<li>Use range-based <code>for</code> loops (<code>for (auto&amp; x : container)</code>) over manual index loops when you don't need the index.</li>
+<li>Compile with warnings enabled (<code>-Wall -Wextra</code>) and treat them seriously.</li>
+<li>Follow the "Rule of Zero" where possible: if your class doesn't manage a raw resource directly, let the compiler generate copy/move/destructor behavior instead of writing it by hand.</li>
+</ol>
+<hr />
+<h2 id="appendix-suggested-practice-path">Appendix: Suggested Practice Path</h2>
+<ol>
+<li>If you know C already, spend Part I mostly noting the differences (<code>string</code>, <code>vector</code>, references, default arguments) rather than relearning syntax from scratch.</li>
+<li>Build a small class hierarchy (Part III) — shapes with <code>area()</code>, or animals with <code>speak()</code> — using <code>virtual</code> functions correctly.</li>
+<li>Redo any pointer-heavy exercise using <code>unique_ptr</code>/<code>shared_ptr</code> instead of raw <code>new</code>/<code>delete</code>, and notice how much bookkeeping disappears.</li>
+<li>Write a generic <code>Stack&lt;T&gt;</code> or <code>Queue&lt;T&gt;</code> class using templates.</li>
+<li>Read a small amount of modern, idiomatic open-source C++ to see RAII and smart pointers used in real code.</li>
+</ol>
+<p><em>End of book.</em></p>
+<div class="book-footer-nav"><a href="c.html">&larr; C book</a><a href="index.html">Back to shelf &rarr;</a></div>
+  </main>
+</div>
+</body>
+</html>

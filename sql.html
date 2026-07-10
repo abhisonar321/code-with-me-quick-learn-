@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Study Book — Code Shelf</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-book="sql" style="--accent:#2b5fd9; --accent-soft:#eaf0ff;">
+<div class="topbar">
+  <a href="index.html" class="brand"><span class="dot"></span>Code Shelf</a>
+  <nav><a href="index.html" class="">Shelf</a><a href="sql.html" class="active">SQL</a><a href="python.html" class="">Python</a><a href="java.html" class="">Java</a><a href="c.html" class="">C</a><a href="cpp.html" class="">C++</a></nav>
+</div>
+<div class="layout">
+  <nav class="toc">
+    <h2>Contents</h2>
+    <ul>
+<li class="toc-h2"><a href="#how-to-use-this-book">How to Use This Book</a></li>
+<li class="toc-h1"><a href="#part-i-foundations">PART I — FOUNDATIONS</a></li>
+<li class="toc-h2"><a href="#chapter-1-what-sql-is-and-how-databases-are-organized">Chapter 1: What SQL Is and How Databases Are Organized</a></li>
+<li class="toc-h2"><a href="#chapter-2-select-from-your-first-queries">Chapter 2: SELECT, FROM — Your First Queries</a></li>
+<li class="toc-h2"><a href="#chapter-3-filtering-with-where">Chapter 3: Filtering with WHERE</a></li>
+<li class="toc-h2"><a href="#chapter-4-sorting-and-limiting">Chapter 4: Sorting and Limiting</a></li>
+<li class="toc-h1"><a href="#part-ii-working-with-multiple-tables">PART II — WORKING WITH MULTIPLE TABLES</a></li>
+<li class="toc-h2"><a href="#chapter-5-joins">Chapter 5: Joins</a></li>
+<li class="toc-h2"><a href="#chapter-6-aggregation-group-by-and-aggregate-functions">Chapter 6: Aggregation — GROUP BY and Aggregate Functions</a></li>
+<li class="toc-h2"><a href="#chapter-7-subqueries">Chapter 7: Subqueries</a></li>
+<li class="toc-h1"><a href="#part-iii-advanced-querying">PART III — ADVANCED QUERYING</a></li>
+<li class="toc-h2"><a href="#chapter-8-common-table-expressions-ctes">Chapter 8: Common Table Expressions (CTEs)</a></li>
+<li class="toc-h2"><a href="#chapter-9-window-functions">Chapter 9: Window Functions</a></li>
+<li class="toc-h2"><a href="#chapter-10-set-operations">Chapter 10: Set Operations</a></li>
+<li class="toc-h2"><a href="#chapter-11-case-expressions-and-conditional-logic">Chapter 11: CASE Expressions and Conditional Logic</a></li>
+<li class="toc-h2"><a href="#chapter-12-string-date-and-null-functions">Chapter 12: String, Date, and Null Functions</a></li>
+<li class="toc-h1"><a href="#part-iv-database-design-performance-pro-level">PART IV — DATABASE DESIGN &amp; PERFORMANCE (PRO LEVEL)</a></li>
+<li class="toc-h2"><a href="#chapter-13-normalization">Chapter 13: Normalization</a></li>
+<li class="toc-h2"><a href="#chapter-14-keys-and-constraints">Chapter 14: Keys and Constraints</a></li>
+<li class="toc-h2"><a href="#chapter-15-indexes">Chapter 15: Indexes</a></li>
+<li class="toc-h2"><a href="#chapter-16-reading-execution-plans">Chapter 16: Reading Execution Plans</a></li>
+<li class="toc-h2"><a href="#chapter-17-transactions-and-concurrency">Chapter 17: Transactions and Concurrency</a></li>
+<li class="toc-h2"><a href="#chapter-18-views-and-materialized-views">Chapter 18: Views and Materialized Views</a></li>
+<li class="toc-h2"><a href="#chapter-19-query-optimization-checklist">Chapter 19: Query Optimization Checklist</a></li>
+<li class="toc-h2"><a href="#chapter-20-stored-procedures-and-functions-brief-overview">Chapter 20: Stored Procedures and Functions (brief overview)</a></li>
+<li class="toc-h2"><a href="#appendix-a-cheat-sheet-query-skeleton">Appendix A: Cheat Sheet — Query Skeleton</a></li>
+<li class="toc-h2"><a href="#appendix-b-suggested-practice-path">Appendix B: Suggested Practice Path</a></li>
+    </ul>
+  </nav>
+  <main>
+<h1 id="the-complete-sql-study-book">The Complete SQL Study Book</h1>
+<h3 id="from-beginner-to-pro">From Beginner to Pro</h3>
+<hr />
+<h2 id="how-to-use-this-book">How to Use This Book</h2>
+<p>This book is organized into four parts:</p>
+<ol>
+<li><strong>Part I – Foundations</strong> (Beginner): core syntax, filtering, sorting</li>
+<li><strong>Part II – Working With Multiple Tables</strong> (Intermediate): joins, aggregation, subqueries</li>
+<li><strong>Part III – Advanced Querying</strong> (Advanced): window functions, CTEs, set operations</li>
+<li><strong>Part IV – Database Design &amp; Performance</strong> (Pro): normalization, indexing, transactions, query optimization</li>
+</ol>
+<p>Every chapter has: concept explanations, annotated examples, common mistakes, and practice exercises (with answers at the end of the chapter). Work through them in order — later chapters assume you're comfortable with earlier syntax.</p>
+<p>All examples use a small fictional retail database with these tables:</p>
+<pre><code class="language-sql">customers(customer_id, name, email, city, signup_date)
+products(product_id, name, category, price)
+orders(order_id, customer_id, order_date, status)
+order_items(order_item_id, order_id, product_id, quantity, unit_price)
+</code></pre>
+<hr />
+<h1 id="part-i-foundations">PART I — FOUNDATIONS</h1>
+<h2 id="chapter-1-what-sql-is-and-how-databases-are-organized">Chapter 1: What SQL Is and How Databases Are Organized</h2>
+<p>SQL (Structured Query Language) is how you talk to a relational database — software that stores data in <strong>tables</strong> made of rows and columns. A table is like a spreadsheet with strict rules: every column has a defined data type, and (usually) a <strong>primary key</strong> uniquely identifies each row.</p>
+<p>Relational databases (PostgreSQL, MySQL, SQL Server, SQLite, Oracle) all speak variants of SQL. This book uses standard ANSI SQL and notes where databases commonly differ.</p>
+<h3 id="key-vocabulary">Key vocabulary</h3>
+<ul>
+<li><strong>Table</strong>: a collection of rows with the same columns</li>
+<li><strong>Row / record</strong>: one entry in a table</li>
+<li><strong>Column / field</strong>: one attribute, with a data type (INTEGER, VARCHAR, DATE, BOOLEAN, etc.)</li>
+<li><strong>Primary key</strong>: column(s) that uniquely identify a row</li>
+<li><strong>Foreign key</strong>: a column that references another table's primary key, creating a relationship</li>
+</ul>
+<h3 id="common-data-types">Common data types</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Use for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INTEGER</code> / <code>BIGINT</code></td>
+<td>whole numbers</td>
+</tr>
+<tr>
+<td><code>DECIMAL(p,s)</code> / <code>NUMERIC</code></td>
+<td>exact money/decimal values</td>
+</tr>
+<tr>
+<td><code>VARCHAR(n)</code> / <code>TEXT</code></td>
+<td>text</td>
+</tr>
+<tr>
+<td><code>DATE</code> / <code>TIMESTAMP</code></td>
+<td>dates and date-times</td>
+</tr>
+<tr>
+<td><code>BOOLEAN</code></td>
+<td>true/false</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="chapter-2-select-from-your-first-queries">Chapter 2: SELECT, FROM — Your First Queries</h2>
+<p>Every query starts by picking columns and a table:</p>
+<pre><code class="language-sql">SELECT name, email
+FROM customers;
+</code></pre>
+<p>Select everything with <code>*</code> (fine for exploring, avoid in production code):</p>
+<pre><code class="language-sql">SELECT * FROM customers;
+</code></pre>
+<p>Rename output columns with <code>AS</code> (an "alias"):</p>
+<pre><code class="language-sql">SELECT name AS customer_name, city AS location
+FROM customers;
+</code></pre>
+<p>Remove duplicate rows with <code>DISTINCT</code>:</p>
+<pre><code class="language-sql">SELECT DISTINCT city FROM customers;
+</code></pre>
+<p>Do simple math or concatenation right in the SELECT list:</p>
+<pre><code class="language-sql">SELECT name, price, price * 1.1 AS price_with_tax
+FROM products;
+</code></pre>
+<h3 id="common-mistake">Common mistake</h3>
+<p><code>SELECT *</code> in application code breaks silently when someone adds a column later. Name your columns explicitly outside of quick exploration.</p>
+<h3 id="exercises">Exercises</h3>
+<ol>
+<li>Select the name and price of every product.</li>
+<li>Select all distinct categories in <code>products</code>.</li>
+<li>Select customer name and email, aliasing them as <code>full_name</code> and <code>contact_email</code>.</li>
+</ol>
+<details><summary>Answers</summary>
+
+
+<pre><code class="language-sql">-- 1
+SELECT name, price FROM products;
+-- 2
+SELECT DISTINCT category FROM products;
+-- 3
+SELECT name AS full_name, email AS contact_email FROM customers;
+</code></pre>
+
+</details>
+
+<hr />
+<h2 id="chapter-3-filtering-with-where">Chapter 3: Filtering with WHERE</h2>
+<p><code>WHERE</code> filters rows before they're returned.</p>
+<pre><code class="language-sql">SELECT * FROM products WHERE price &gt; 50;
+</code></pre>
+<h3 id="comparison-operators">Comparison operators</h3>
+<p><code>=</code>, <code>!=</code> or <code>&lt;&gt;</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code></p>
+<h3 id="combining-conditions">Combining conditions</h3>
+<pre><code class="language-sql">SELECT * FROM products
+WHERE category = 'Electronics' AND price &lt; 200;
+
+SELECT * FROM customers
+WHERE city = 'Chicago' OR city = 'Boston';
+</code></pre>
+<p><code>AND</code> binds tighter than <code>OR</code> — use parentheses to be explicit:</p>
+<pre><code class="language-sql">SELECT * FROM products
+WHERE category = 'Electronics' AND (price &lt; 50 OR price &gt; 500);
+</code></pre>
+<h3 id="useful-where-tools">Useful WHERE tools</h3>
+<pre><code class="language-sql">-- Range
+SELECT * FROM products WHERE price BETWEEN 20 AND 100;
+
+-- Set membership
+SELECT * FROM orders WHERE status IN ('shipped', 'delivered');
+
+-- Pattern matching (% = any characters, _ = one character)
+SELECT * FROM customers WHERE email LIKE '%@gmail.com';
+SELECT * FROM customers WHERE name LIKE 'J_n%';
+
+-- NULL checks (never use = NULL, it doesn't work)
+SELECT * FROM orders WHERE status IS NULL;
+SELECT * FROM orders WHERE status IS NOT NULL;
+
+-- Negation
+SELECT * FROM products WHERE NOT category = 'Toys';
+SELECT * FROM orders WHERE status NOT IN ('cancelled');
+</code></pre>
+<h3 id="common-mistake_1">Common mistake</h3>
+<p><code>NULL</code> represents "unknown," not zero or empty string. <code>WHERE column = NULL</code> always returns nothing — you must use <code>IS NULL</code>.</p>
+<h3 id="exercises_1">Exercises</h3>
+<ol>
+<li>Find all orders with status 'cancelled'.</li>
+<li>Find all products priced between $10 and $30 inclusive.</li>
+<li>Find all customers whose email is not a gmail.com address.</li>
+<li>Find all orders that have no status recorded.</li>
+</ol>
+<details><summary>Answers</summary>
+
+
+<pre><code class="language-sql">-- 1
+SELECT * FROM orders WHERE status = 'cancelled';
+-- 2
+SELECT * FROM products WHERE price BETWEEN 10 AND 30;
+-- 3
+SELECT * FROM customers WHERE email NOT LIKE '%@gmail.com';
+-- 4
+SELECT * FROM orders WHERE status IS NULL;
+</code></pre>
+
+</details>
+
+<hr />
+<h2 id="chapter-4-sorting-and-limiting">Chapter 4: Sorting and Limiting</h2>
+<pre><code class="language-sql">SELECT name, price FROM products
+ORDER BY price DESC;
+
+-- Multiple sort keys
+SELECT name, category, price FROM products
+ORDER BY category ASC, price DESC;
+
+-- Limit results (MySQL/Postgres/SQLite)
+SELECT * FROM products ORDER BY price DESC LIMIT 5;
+
+-- SQL Server equivalent
+SELECT TOP 5 * FROM products ORDER BY price DESC;
+
+-- Skip rows for pagination
+SELECT * FROM products ORDER BY product_id LIMIT 10 OFFSET 20;
+</code></pre>
+<h3 id="exercises_2">Exercises</h3>
+<ol>
+<li>List the 3 cheapest products.</li>
+<li>List customers alphabetically by city, then by name within each city.</li>
+</ol>
+<details><summary>Answers</summary>
+
+
+<pre><code class="language-sql">-- 1
+SELECT * FROM products ORDER BY price ASC LIMIT 3;
+-- 2
+SELECT * FROM customers ORDER BY city ASC, name ASC;
+</code></pre>
+
+</details>
+
+<hr />
+<h1 id="part-ii-working-with-multiple-tables">PART II — WORKING WITH MULTIPLE TABLES</h1>
+<h2 id="chapter-5-joins">Chapter 5: Joins</h2>
+<p>Real questions usually span tables. Joins combine rows from two tables based on a matching condition.</p>
+<h3 id="inner-join-only-matching-rows">INNER JOIN — only matching rows</h3>
+<pre><code class="language-sql">SELECT o.order_id, c.name, o.order_date
+FROM orders o
+INNER JOIN customers c ON o.customer_id = c.customer_id;
+</code></pre>
+<h3 id="left-join-all-rows-from-the-left-table-matched-or-not">LEFT JOIN — all rows from the left table, matched or not</h3>
+<pre><code class="language-sql">SELECT c.name, o.order_id
+FROM customers c
+LEFT JOIN orders o ON c.customer_id = o.customer_id;
+</code></pre>
+<p>Customers with no orders appear with <code>NULL</code> in the order columns. This is the go-to join for "find things that DON'T have a match":</p>
+<pre><code class="language-sql">SELECT c.name
+FROM customers c
+LEFT JOIN orders o ON c.customer_id = o.customer_id
+WHERE o.order_id IS NULL;   -- customers who never ordered
+</code></pre>
+<h3 id="right-join-mirror-of-left-join-less-commonly-used-you-can-usually-rewrite-as-a-left-join-by-swapping-table-order">RIGHT JOIN — mirror of LEFT JOIN (less commonly used; you can usually rewrite as a LEFT JOIN by swapping table order)</h3>
+<h3 id="full-outer-join-everything-from-both-sides-matched-where-possible">FULL OUTER JOIN — everything from both sides, matched where possible</h3>
+<pre><code class="language-sql">SELECT c.name, o.order_id
+FROM customers c
+FULL OUTER JOIN orders o ON c.customer_id = o.customer_id;
+</code></pre>
+<p>(MySQL lacks native <code>FULL OUTER JOIN</code>; emulate with a <code>UNION</code> of a LEFT and RIGHT join.)</p>
+<h3 id="joining-three-or-more-tables">Joining three or more tables</h3>
+<pre><code class="language-sql">SELECT c.name, p.name AS product, oi.quantity
+FROM customers c
+JOIN orders o ON o.customer_id = c.customer_id
+JOIN order_items oi ON oi.order_id = o.order_id
+JOIN products p ON p.product_id = oi.product_id
+WHERE o.status = 'delivered';
+</code></pre>
+<h3 id="cross-join-every-combination-of-rows-cartesian-product">CROSS JOIN — every combination of rows (Cartesian product)</h3>
+<pre><code class="language-sql">SELECT c.name, p.name
+FROM customers c
+CROSS JOIN products p;   -- rarely used directly; useful for generating combinations
+</code></pre>
+<h3 id="common-mistake_2">Common mistake</h3>
+<p>Forgetting the join condition (or using a comma-join without a <code>WHERE</code> filter) creates an accidental cross join — the row count multiplies unexpectedly.</p>
+<h3 id="exercises_3">Exercises</h3>
+<ol>
+<li>List each order with the customer's name.</li>
+<li>List every customer and their orders, including customers with zero orders.</li>
+<li>Find customers who have never placed an order.</li>
+<li>List each order item with product name and customer name (4-table join).</li>
+</ol>
+<details><summary>Answers</summary>
+
+
+<pre><code class="language-sql">-- 1
+SELECT o.order_id, c.name
+FROM orders o JOIN customers c ON o.customer_id = c.customer_id;
+
+-- 2
+SELECT c.name, o.order_id
+FROM customers c LEFT JOIN orders o ON c.customer_id = o.customer_id;
+
+-- 3
+SELECT c.name
+FROM customers c LEFT JOIN orders o ON c.customer_id = o.customer_id
+WHERE o.order_id IS NULL;
+
+-- 4
+SELECT c.name AS customer, p.name AS product, oi.quantity
+FROM order_items oi
+JOIN orders o ON oi.order_id = o.order_id
+JOIN customers c ON o.customer_id = c.customer_id
+JOIN products p ON oi.product_id = p.product_id;
+</code></pre>
+
+</details>
+
+<hr />
+<h2 id="chapter-6-aggregation-group-by-and-aggregate-functions">Chapter 6: Aggregation — GROUP BY and Aggregate Functions</h2>
+<p>Aggregate functions collapse many rows into one summary value: <code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>.</p>
+<pre><code class="language-sql">SELECT COUNT(*) FROM orders;
+SELECT AVG(price) FROM products;
+SELECT MAX(price), MIN(price) FROM products;
+</code></pre>
+<h3 id="group-by-aggregate-per-category">GROUP BY — aggregate per category</h3>
+<pre><code class="language-sql">SELECT category, COUNT(*) AS num_products, AVG(price) AS avg_price
+FROM products
+GROUP BY category;
+</code></pre>
+<p>Every non-aggregated column in <code>SELECT</code> must appear in <code>GROUP BY</code>.</p>
+<h3 id="having-filter-groups-where-filters-rows-before-grouping-having-filters-after">HAVING — filter groups (WHERE filters rows before grouping; HAVING filters after)</h3>
+<pre><code class="language-sql">SELECT customer_id, COUNT(*) AS order_count
+FROM orders
+GROUP BY customer_id
+HAVING COUNT(*) &gt; 3;
+</code></pre>
+<h3 id="order-of-operations-important">Order of operations (important!)</h3>
+<p>SQL logically executes in this order, not the order you type it:</p>
+<pre><code>FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT
+</code></pre>
+<p>This is why you can't use a <code>SELECT</code> alias in <code>WHERE</code>, but you often can in <code>ORDER BY</code>.</p>
+<h3 id="combining-joins-and-aggregation">Combining joins and aggregation</h3>
+<pre><code class="language-sql">SELECT c.name, SUM(oi.quantity * oi.unit_price) AS total_spent
+FROM customers c
+JOIN orders o ON o.customer_id = c.customer_id
+JOIN order_items oi ON oi.order_id = o.order_id
+GROUP BY c.name
+ORDER BY total_spent DESC;
+</code></pre>
+<h3 id="common-mistake_3">Common mistake</h3>
+<p>Using <code>WHERE</code> to filter an aggregate ("WHERE COUNT(*) &gt; 3") — that's invalid; aggregate filters belong in <code>HAVING</code>.</p>
+<h3 id="exercises_4">Exercises</h3>
+<ol>
+<li>Count how many products exist in each category.</li>
+<li>Find the total quantity ordered per product.</li>
+<li>Find customers who have spent more than $500 in total.</li>
+<li>Find categories with an average price above $100.</li>
+</ol>
+<details><summary>Answers</summary>
+
+
+<pre><code class="language-sql">-- 1
+SELECT category, COUNT(*) FROM products GROUP BY category;
+
+-- 2
+SELECT product_id, SUM(quantity) AS total_qty
+FROM order_items GROUP BY product_id;
+
+-- 3
+SELECT c.name, SUM(oi.quantity * oi.unit_price) AS total_spent
+FROM customers c
+JOIN orders o ON o.customer_id = c.customer_id
+JOIN order_items oi ON oi.order_id = o.order_id
+GROUP BY c.name
+HAVING SUM(oi.quantity * oi.unit_price) &gt; 500;
+
+-- 4
+SELECT category, AVG(price) FROM products
+GROUP BY category
+HAVING AVG(price) &gt; 100;
+</code></pre>
+
+</details>
+
+<hr />
+<h2 id="chapter-7-subqueries">Chapter 7: Subqueries</h2>
+<p>A subquery is a query nested inside another. It can appear in <code>WHERE</code>, <code>FROM</code>, or <code>SELECT</code>.</p>
+<h3 id="subquery-in-where">Subquery in WHERE</h3>
+<pre><code class="language-sql">SELECT name FROM products
+WHERE price &gt; (SELECT AVG(price) FROM products);
+</code></pre>
+<h3 id="in-with-a-subquery">IN with a subquery</h3>
+<pre><code class="language-sql">SELECT name FROM customers
+WHERE customer_id IN (
+  SELECT customer_id FROM orders WHERE status = 'cancelled'
+);
+</code></pre>
+<h3 id="exists-often-faster-than-in-for-large-subquery-results-and-handles-nulls-more-safely">EXISTS — often faster than IN for large subquery results, and handles NULLs more safely</h3>
+<pre><code class="language-sql">SELECT name FROM customers c
+WHERE EXISTS (
+  SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id
+);
+</code></pre>
+<h3 id="correlated-subquery-references-the-outer-query-runs-once-per-outer-row">Correlated subquery — references the outer query, runs once per outer row</h3>
+<pre><code class="language-sql">SELECT c.name,
+  (SELECT COUNT(*) FROM orders o WHERE o.customer_id = c.customer_id) AS order_count
+FROM customers c;
+</code></pre>
+<h3 id="subquery-in-from-a-derived-table">Subquery in FROM (a "derived table")</h3>
+<pre><code class="language-sql">SELECT category, avg_price FROM (
+  SELECT category, AVG(price) AS avg_price
+  FROM products
+  GROUP BY category
+) AS category_averages
+WHERE avg_price &gt; 100;
+</code></pre>
+<h3 id="exercises_5">Exercises</h3>
+<ol>
+<li>Find products priced above the overall average price.</li>
+<li>Find customers who have placed at least one order, using <code>EXISTS</code>.</li>
+<li>For each customer, show how many orders they've placed using a correlated subquery.</li>
+</ol>
+<details><summary>Answers</summary>
+
+
+<pre><code class="language-sql">-- 1
+SELECT name, price FROM products
+WHERE price &gt; (SELECT AVG(price) FROM products);
+
+-- 2
+SELECT name FROM customers c
+WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id);
+
+-- 3
+SELECT c.name,
+  (SELECT COUNT(*) FROM orders o WHERE o.customer_id = c.customer_id) AS orders
+FROM customers c;
+</code></pre>
+
+</details>
+
+<hr />
+<h1 id="part-iii-advanced-querying">PART III — ADVANCED QUERYING</h1>
+<h2 id="chapter-8-common-table-expressions-ctes">Chapter 8: Common Table Expressions (CTEs)</h2>
+<p>A CTE, written with <code>WITH</code>, names a temporary result set for readability and reuse within one query. Prefer CTEs over deeply nested subqueries once logic gets complex.</p>
+<pre><code class="language-sql">WITH customer_totals AS (
+  SELECT c.customer_id, c.name, SUM(oi.quantity * oi.unit_price) AS total_spent
+  FROM customers c
+  JOIN orders o ON o.customer_id = c.customer_id
+  JOIN order_items oi ON oi.order_id = o.order_id
+  GROUP BY c.customer_id, c.name
+)
+SELECT * FROM customer_totals
+WHERE total_spent &gt; 1000
+ORDER BY total_spent DESC;
+</code></pre>
+<h3 id="multiple-ctes">Multiple CTEs</h3>
+<pre><code class="language-sql">WITH high_value AS (
+  SELECT customer_id FROM orders GROUP BY customer_id HAVING COUNT(*) &gt; 5
+),
+recent AS (
+  SELECT customer_id FROM orders WHERE order_date &gt; '2026-01-01'
+)
+SELECT * FROM high_value
+INTERSECT
+SELECT * FROM recent;
+</code></pre>
+<h3 id="recursive-ctes-for-hierarchicaltree-data-eg-org-charts-category-trees">Recursive CTEs — for hierarchical/tree data (e.g., org charts, category trees)</h3>
+<pre><code class="language-sql">WITH RECURSIVE category_tree AS (
+  SELECT category_id, name, parent_id
+  FROM categories
+  WHERE parent_id IS NULL          -- anchor: top-level categories
+
+  UNION ALL
+
+  SELECT c.category_id, c.name, c.parent_id
+  FROM categories c
+  JOIN category_tree ct ON c.parent_id = ct.category_id   -- recursive step
+)
+SELECT * FROM category_tree;
+</code></pre>
+<hr />
+<h2 id="chapter-9-window-functions">Chapter 9: Window Functions</h2>
+<p>Window functions calculate across a set of rows <em>related to</em> the current row, without collapsing rows the way <code>GROUP BY</code> does. This is the single most powerful tool for analytics SQL.</p>
+<p>Basic syntax:</p>
+<pre><code class="language-sql">SELECT ..., FUNCTION() OVER (PARTITION BY col ORDER BY col) 
+FROM table;
+</code></pre>
+<h3 id="ranking-functions">Ranking functions</h3>
+<pre><code class="language-sql">SELECT name, category, price,
+  RANK() OVER (PARTITION BY category ORDER BY price DESC) AS price_rank,
+  DENSE_RANK() OVER (PARTITION BY category ORDER BY price DESC) AS dense_rank,
+  ROW_NUMBER() OVER (PARTITION BY category ORDER BY price DESC) AS row_num
+FROM products;
+</code></pre>
+<ul>
+<li><code>ROW_NUMBER()</code>: unique sequential number, no ties</li>
+<li><code>RANK()</code>: ties share a rank, next rank skips (1,1,3)</li>
+<li><code>DENSE_RANK()</code>: ties share a rank, no gap (1,1,2)</li>
+</ul>
+<h3 id="running-totals-and-moving-calculations">Running totals and moving calculations</h3>
+<pre><code class="language-sql">SELECT order_date, 
+  SUM(total) OVER (ORDER BY order_date) AS running_total
+FROM (
+  SELECT order_date, SUM(quantity * unit_price) AS total
+  FROM orders o JOIN order_items oi ON o.order_id = oi.order_id
+  GROUP BY order_date
+) daily;
+</code></pre>
+<h3 id="lag-lead-compare-to-previousnext-row">LAG / LEAD — compare to previous/next row</h3>
+<pre><code class="language-sql">SELECT order_date, total,
+  LAG(total) OVER (ORDER BY order_date) AS prev_day_total,
+  total - LAG(total) OVER (ORDER BY order_date) AS change
+FROM daily_totals;
+</code></pre>
+<h3 id="aggregates-as-window-functions-keeps-all-rows-unlike-group-by">Aggregates as window functions (keeps all rows, unlike GROUP BY)</h3>
+<pre><code class="language-sql">SELECT name, category, price,
+  AVG(price) OVER (PARTITION BY category) AS category_avg,
+  price - AVG(price) OVER (PARTITION BY category) AS diff_from_avg
+FROM products;
+</code></pre>
+<h3 id="top-n-per-group-a-very-common-interview-question">Top-N per group (a very common interview question)</h3>
+<pre><code class="language-sql">WITH ranked AS (
+  SELECT name, category, price,
+    ROW_NUMBER() OVER (PARTITION BY category ORDER BY price DESC) AS rn
+  FROM products
+)
+SELECT * FROM ranked WHERE rn &lt;= 3;   -- top 3 priciest products per category
+</code></pre>
+<h3 id="exercises_6">Exercises</h3>
+<ol>
+<li>Rank products by price within each category using <code>DENSE_RANK</code>.</li>
+<li>For each customer, show their orders with a running total of amount spent, ordered by date.</li>
+<li>Find the single most expensive product in each category (top-1-per-group pattern).</li>
+</ol>
+<details><summary>Answers</summary>
+
+
+<pre><code class="language-sql">-- 1
+SELECT name, category, price,
+  DENSE_RANK() OVER (PARTITION BY category ORDER BY price DESC) AS rnk
+FROM products;
+
+-- 2
+SELECT o.customer_id, o.order_date,
+  SUM(oi.quantity * oi.unit_price) OVER (
+    PARTITION BY o.customer_id ORDER BY o.order_date
+  ) AS running_total
+FROM orders o JOIN order_items oi ON o.order_id = oi.order_id;
+
+-- 3
+WITH ranked AS (
+  SELECT name, category, price,
+    ROW_NUMBER() OVER (PARTITION BY category ORDER BY price DESC) AS rn
+  FROM products
+)
+SELECT name, category, price FROM ranked WHERE rn = 1;
+</code></pre>
+
+</details>
+
+<hr />
+<h2 id="chapter-10-set-operations">Chapter 10: Set Operations</h2>
+<p>Combine results of separate queries (which must have matching column counts/types).</p>
+<pre><code class="language-sql">-- UNION removes duplicates; UNION ALL keeps them (faster)
+SELECT city FROM customers
+UNION
+SELECT city FROM suppliers;
+
+-- INTERSECT: rows in both
+SELECT customer_id FROM orders WHERE status = 'delivered'
+INTERSECT
+SELECT customer_id FROM orders WHERE status = 'cancelled';
+
+-- EXCEPT (MINUS in Oracle): rows in first, not in second
+SELECT customer_id FROM customers
+EXCEPT
+SELECT customer_id FROM orders;
+</code></pre>
+<hr />
+<h2 id="chapter-11-case-expressions-and-conditional-logic">Chapter 11: CASE Expressions and Conditional Logic</h2>
+<pre><code class="language-sql">SELECT name, price,
+  CASE
+    WHEN price &lt; 20 THEN 'Budget'
+    WHEN price BETWEEN 20 AND 100 THEN 'Mid-range'
+    ELSE 'Premium'
+  END AS price_tier
+FROM products;
+</code></pre>
+<p>Useful for conditional aggregation (a classic "pivot" trick):</p>
+<pre><code class="language-sql">SELECT
+  SUM(CASE WHEN status = 'delivered' THEN 1 ELSE 0 END) AS delivered_count,
+  SUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END) AS cancelled_count
+FROM orders;
+</code></pre>
+<hr />
+<h2 id="chapter-12-string-date-and-null-functions">Chapter 12: String, Date, and Null Functions</h2>
+<h3 id="strings">Strings</h3>
+<pre><code class="language-sql">SELECT UPPER(name), LOWER(email), LENGTH(name),
+  CONCAT(name, ' &lt;', email, '&gt;') AS formatted,
+  TRIM(name), SUBSTRING(name, 1, 3)
+FROM customers;
+</code></pre>
+<h3 id="dates">Dates</h3>
+<pre><code class="language-sql">SELECT order_date,
+  EXTRACT(YEAR FROM order_date) AS year,
+  DATE_TRUNC('month', order_date) AS month_start   -- Postgres
+FROM orders;
+</code></pre>
+<p>(MySQL: <code>YEAR(order_date)</code>, <code>DATE_FORMAT(order_date, '%Y-%m')</code>)</p>
+<h3 id="null-handling">NULL handling</h3>
+<pre><code class="language-sql">SELECT name, COALESCE(email, 'no email on file') AS email
+FROM customers;
+
+SELECT NULLIF(status, '') FROM orders;  -- turns empty string into NULL
+</code></pre>
+<hr />
+<h1 id="part-iv-database-design-performance-pro-level">PART IV — DATABASE DESIGN &amp; PERFORMANCE (PRO LEVEL)</h1>
+<h2 id="chapter-13-normalization">Chapter 13: Normalization</h2>
+<p>Normalization reduces data redundancy and update anomalies by organizing tables around single, well-defined subjects.</p>
+<ul>
+<li><strong>1NF</strong>: atomic values, no repeating groups (one value per cell, no "comma-separated" columns)</li>
+<li><strong>2NF</strong>: 1NF + every non-key column depends on the <em>whole</em> primary key (matters for composite keys)</li>
+<li><strong>3NF</strong>: 2NF + no non-key column depends on another non-key column (no "transitive" dependencies)</li>
+</ul>
+<p>Example of a violation: storing <code>customer_city</code> and <code>customer_zip</code> directly on the <code>orders</code> table — if a customer moves, you'd have to update every order row. Instead, store <code>customer_id</code> on <code>orders</code> and keep city/zip on <code>customers</code>.</p>
+<p><strong>Denormalization</strong> (intentionally duplicating data) is sometimes done for read performance in reporting/analytics systems — it's a deliberate trade-off, not a mistake, when applied thoughtfully.</p>
+<h2 id="chapter-14-keys-and-constraints">Chapter 14: Keys and Constraints</h2>
+<pre><code class="language-sql">CREATE TABLE orders (
+  order_id INT PRIMARY KEY,
+  customer_id INT NOT NULL REFERENCES customers(customer_id),
+  order_date DATE NOT NULL DEFAULT CURRENT_DATE,
+  status VARCHAR(20) CHECK (status IN ('pending','shipped','delivered','cancelled')),
+  UNIQUE (customer_id, order_date)
+);
+</code></pre>
+<ul>
+<li><code>PRIMARY KEY</code>: uniquely identifies a row, implicitly NOT NULL</li>
+<li><code>FOREIGN KEY</code> / <code>REFERENCES</code>: enforces referential integrity</li>
+<li><code>UNIQUE</code>: no duplicate values allowed</li>
+<li><code>CHECK</code>: enforces a business rule</li>
+<li><code>NOT NULL</code> / <code>DEFAULT</code>: column-level constraints</li>
+</ul>
+<h2 id="chapter-15-indexes">Chapter 15: Indexes</h2>
+<p>An index is a data structure (usually a B-tree) that lets the database find rows without scanning the whole table — the equivalent of a book's index versus reading every page.</p>
+<pre><code class="language-sql">CREATE INDEX idx_orders_customer_id ON orders(customer_id);
+CREATE INDEX idx_products_category_price ON products(category, price);  -- composite
+CREATE UNIQUE INDEX idx_customers_email ON customers(email);
+</code></pre>
+<p><strong>When indexes help:</strong> columns frequently used in <code>WHERE</code>, <code>JOIN ON</code>, and <code>ORDER BY</code>.</p>
+<p><strong>Trade-offs:</strong> indexes speed up reads but slow down writes (<code>INSERT</code>/<code>UPDATE</code>/<code>DELETE</code>) since the index must also update, and they consume disk space. Don't index every column — index based on actual query patterns.</p>
+<p><strong>Composite index order matters</strong>: an index on <code>(category, price)</code> helps queries filtering on <code>category</code> alone, or <code>category AND price</code>, but not on <code>price</code> alone.</p>
+<h2 id="chapter-16-reading-execution-plans">Chapter 16: Reading Execution Plans</h2>
+<p><code>EXPLAIN</code> (or <code>EXPLAIN ANALYZE</code> in Postgres) shows how the database plans to execute a query — critical for diagnosing slow queries.</p>
+<pre><code class="language-sql">EXPLAIN ANALYZE
+SELECT * FROM orders WHERE customer_id = 42;
+</code></pre>
+<p>Look for:
+- <strong>Seq Scan / Full Table Scan</strong>: reading every row — a red flag on large tables if an index could apply
+- <strong>Index Scan / Index Seek</strong>: using an index — usually good
+- <strong>Nested Loop / Hash Join / Merge Join</strong>: how tables are being joined; hash joins are often better for large unsorted sets, nested loops are fine when one side is small
+- <strong>Estimated rows vs. actual rows</strong>: large discrepancies suggest stale statistics</p>
+<h2 id="chapter-17-transactions-and-concurrency">Chapter 17: Transactions and Concurrency</h2>
+<p>A transaction groups statements so they succeed or fail together (<strong>ACID</strong>: Atomicity, Consistency, Isolation, Durability).</p>
+<pre><code class="language-sql">BEGIN;
+
+UPDATE accounts SET balance = balance - 100 WHERE account_id = 1;
+UPDATE accounts SET balance = balance + 100 WHERE account_id = 2;
+
+COMMIT;
+-- or ROLLBACK; to undo everything since BEGIN
+</code></pre>
+<h3 id="isolation-levels-control-what-concurrent-transactions-can-see-of-each-other">Isolation levels (control what concurrent transactions can see of each other)</h3>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Prevents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read Uncommitted</td>
+<td>(almost nothing — rarely used)</td>
+</tr>
+<tr>
+<td>Read Committed</td>
+<td>dirty reads</td>
+</tr>
+<tr>
+<td>Repeatable Read</td>
+<td>dirty + non-repeatable reads</td>
+</tr>
+<tr>
+<td>Serializable</td>
+<td>all anomalies, at a performance cost</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-sql">SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+</code></pre>
+<p>Higher isolation = more safety, less concurrency. Choose based on how much your application can tolerate concurrent changes affecting in-flight transactions.</p>
+<h2 id="chapter-18-views-and-materialized-views">Chapter 18: Views and Materialized Views</h2>
+<p>A <strong>view</strong> is a saved query you can treat like a table — it doesn't store data, just re-runs the underlying query each time.</p>
+<pre><code class="language-sql">CREATE VIEW customer_spending AS
+SELECT c.customer_id, c.name, SUM(oi.quantity * oi.unit_price) AS total_spent
+FROM customers c
+JOIN orders o ON o.customer_id = c.customer_id
+JOIN order_items oi ON oi.order_id = o.order_id
+GROUP BY c.customer_id, c.name;
+
+SELECT * FROM customer_spending WHERE total_spent &gt; 1000;
+</code></pre>
+<p>A <strong>materialized view</strong> stores the result physically and must be refreshed — much faster to read, but can go stale:</p>
+<pre><code class="language-sql">CREATE MATERIALIZED VIEW customer_spending_mv AS
+SELECT c.customer_id, SUM(oi.quantity * oi.unit_price) AS total_spent
+FROM customers c JOIN orders o ON o.customer_id = c.customer_id
+JOIN order_items oi ON oi.order_id = o.order_id
+GROUP BY c.customer_id;
+
+REFRESH MATERIALIZED VIEW customer_spending_mv;
+</code></pre>
+<h2 id="chapter-19-query-optimization-checklist">Chapter 19: Query Optimization Checklist</h2>
+<p>When a query is slow, work through this list:</p>
+<ol>
+<li><strong>Check the execution plan</strong> — find sequential scans on large tables</li>
+<li><strong>Index the right columns</strong> — join keys, WHERE filters, ORDER BY columns</li>
+<li><strong>Avoid <code>SELECT *</code></strong> — fetch only needed columns, especially with wide tables</li>
+<li><strong>Avoid functions on indexed columns in WHERE</strong> (<code>WHERE YEAR(order_date) = 2026</code> can't use an index on <code>order_date</code>; rewrite as a range: <code>WHERE order_date &gt;= '2026-01-01' AND order_date &lt; '2027-01-01'</code>)</li>
+<li><strong>Filter early</strong> — push <code>WHERE</code> conditions as early as possible; don't filter after joining if you can filter before</li>
+<li><strong>Beware of implicit type conversions</strong> — comparing a VARCHAR column to a number can silently disable index use</li>
+<li><strong>Limit result sets</strong> — use <code>LIMIT</code>/pagination instead of pulling everything into the app</li>
+<li><strong>Watch for N+1 query patterns</strong> in application code — one query per row instead of one JOIN</li>
+<li><strong>Use <code>EXISTS</code> instead of <code>IN</code></strong> for large subquery result sets</li>
+<li><strong>Analyze/update statistics</strong> periodically so the planner has accurate row estimates</li>
+</ol>
+<h2 id="chapter-20-stored-procedures-and-functions-brief-overview">Chapter 20: Stored Procedures and Functions (brief overview)</h2>
+<p>Different databases have different procedural extensions (PL/pgSQL for Postgres, T-SQL for SQL Server). A simple Postgres function example:</p>
+<pre><code class="language-sql">CREATE FUNCTION total_spent_by_customer(cust_id INT)
+RETURNS NUMERIC AS $$
+  SELECT SUM(oi.quantity * oi.unit_price)
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.customer_id = cust_id;
+$$ LANGUAGE SQL;
+
+SELECT total_spent_by_customer(42);
+</code></pre>
+<p>Use stored procedures for encapsulating business logic close to the data, reducing round-trips, and enforcing consistent rules — but be mindful they can make logic harder to version-control and test compared to application code.</p>
+<hr />
+<h2 id="appendix-a-cheat-sheet-query-skeleton">Appendix A: Cheat Sheet — Query Skeleton</h2>
+<pre><code class="language-sql">SELECT [DISTINCT] columns
+FROM table
+[JOIN other_table ON condition]
+[WHERE row_filter]
+[GROUP BY columns]
+[HAVING group_filter]
+[ORDER BY columns]
+[LIMIT n [OFFSET n]];
+</code></pre>
+<h2 id="appendix-b-suggested-practice-path">Appendix B: Suggested Practice Path</h2>
+<ol>
+<li>Build the sample schema in this book (or use SQLite/Postgres locally) and run every example yourself.</li>
+<li>Rewrite every exercise answer without looking, then compare.</li>
+<li>Practice on real datasets: try SQLZoo, LeetCode's Database section, Mode Analytics SQL tutorial, or StrataScratch.</li>
+<li>Once comfortable with joins and aggregation, focus heavily on window functions — they show up constantly in real analytics and interviews.</li>
+<li>Learn to read <code>EXPLAIN</code> output on a real database with enough data to matter (thousands+ rows) — this is what separates "knows SQL" from "can make SQL fast."</li>
+<li>Read your database's official documentation on indexing and query planning (Postgres and MySQL docs are both excellent and free).</li>
+</ol>
+<hr />
+<p><em>End of book. Good luck — the fastest way to get good at SQL is to keep querying real data and reading real execution plans.</em></p>
+<div class="book-footer-nav"><a href="index.html">&larr; Back to shelf</a><a href="python.html">Python book &rarr;</a></div>
+  </main>
+</div>
+</body>
+</html>
